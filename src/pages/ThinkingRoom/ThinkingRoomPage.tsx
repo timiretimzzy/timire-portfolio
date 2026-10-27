@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { EditorialGlyph } from '../../components/ProjectArtwork/ProjectArtwork'
 import { articles, kindLabels, rumblingsEarlierCount, rumblingsHome, shelves } from '../../data/articles'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { formatDate } from '../../lib/format'
@@ -47,17 +48,18 @@ export default function ThinkingRoomPage() {
                   {items.map((a) => {
                     const inner = (
                       <>
+                        <EditorialGlyph kind={a.kind} />
                         <span className={styles.entryMeta}>
-                          {a.external ? 'On the blog' : kindLabels[a.kind]}
-                          {a.date && (
-                            <>
-                              {' / '}
-                              <time dateTime={a.date}>{formatDate(a.date)}</time>
-                            </>
-                          )}
-                        </span>
-                        <span className={styles.entryTitle}>{a.title}</span>
-                        <span className={styles.entrySummary}>{a.summary}</span>
+                            {a.external ? 'On the blog' : kindLabels[a.kind]}
+                            {a.date && (
+                              <>
+                                {' / '}
+                                <time dateTime={a.date}>{formatDate(a.date)}</time>
+                              </>
+                            )}
+                          </span>
+                          <span className={styles.entryTitle}>{a.title}</span>
+                          <span className={styles.entrySummary}>{a.summary}</span>
                       </>
                     )
                     return (
@@ -90,6 +92,7 @@ export default function ThinkingRoomPage() {
                 <ol className={styles.entries}>
                   <li>
                     <Link to="/projects/cricket-odi-prediction" className={styles.entry}>
+                      <EditorialGlyph kind="research-summary" />
                       <span className={styles.entryMeta}>Research sheet / BSc Honours, University of Zimbabwe</span>
                       <span className={styles.entryTitle}>Real-time ODI outcome prediction</span>
                       <span className={styles.entrySummary}>

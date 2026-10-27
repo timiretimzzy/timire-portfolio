@@ -4,6 +4,7 @@ import { hasContent } from '../../components/CaseStudy/hasContent'
 import { OwnerNotes } from '../../components/CaseStudy/OwnerNotes'
 import { EvidenceMark } from '../../components/Evidence/EvidenceMark'
 import { Plate } from '../../components/Plate/Plate'
+import { ProjectArtwork } from '../../components/ProjectArtwork/ProjectArtwork'
 import { TechnicalDiagram } from '../../components/TechnicalDiagram/TechnicalDiagram'
 import { articles } from '../../data/articles'
 import { mechanismById, profile } from '../../data/profile'
@@ -90,6 +91,7 @@ export default function ProjectDetailPage() {
                 {project.statusEvidence !== 'verified' && <EvidenceMark evidence={project.statusEvidence} />}
               </p>
             </div>
+            <ProjectArtwork project={project} />
           </div>
         </div>
       </header>

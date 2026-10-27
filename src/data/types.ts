@@ -111,7 +111,13 @@ export interface Project {
   plates: Plate[]
   related: string[]
   /** Optional diagram id rendered by TechnicalDiagram. */
-  diagram?: 'fiscal-problem-space' | 'zivvvo-layers'
+  diagram?:
+    | 'fiscal-problem-space'
+    | 'zivvvo-layers'
+    | 'clubstack-architecture'
+    | 'crazy-eights-architecture'
+    | 'stacked-architecture'
+    | 'speed-roulette-architecture'
   /** Shown in the Experiments section as well as the archive. */
   experiment?: {
     playable: 'playable' | 'working' | 'prototype' | 'archived' | 'unconfirmed'

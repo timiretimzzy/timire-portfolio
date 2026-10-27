@@ -63,6 +63,12 @@
   gap: 0.15rem;
 }
 
+.partHead {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
 .partLink {
   font-family: var(--font-display);
   font-stretch: 108%;
@@ -71,6 +77,10 @@
   line-height: 1.15;
   text-decoration: none;
   width: fit-content;
+}
+
+.partLink :global(svg) {
+  flex: 0 0 auto;
 }
 
 .partLink:hover {

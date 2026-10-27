@@ -58,9 +58,25 @@
 
 @media (min-width: 900px) {
   .bandGrid {
-    grid-template-columns: minmax(10rem, 3fr) minmax(0, 9fr);
+    grid-template-columns: minmax(8rem, 2fr) minmax(0, 7fr) minmax(10rem, 3fr);
     align-items: end;
   }
+}
+
+@media (min-width: 900px) and (max-width: 1099px) {
+  .bandGrid {
+    grid-template-columns: minmax(7rem, 2fr) minmax(0, 8fr);
+  }
+
+  .bandGrid > :last-child {
+    grid-column: 2;
+    width: min(100%, 20rem);
+    justify-self: end;
+  }
+}
+
+.bandGrid > :last-child {
+  max-width: 23rem;
 }
 
 .itemNo {

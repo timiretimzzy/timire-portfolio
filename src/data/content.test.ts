@@ -74,7 +74,7 @@ describe('project data', () => {
     )
     expect(projects.find((p) => p.slug === 'supporta')?.status).toBe('prototype')
     expect(projects.find((p) => p.slug === 'the-interrogation')?.status).toBe('prototype')
-    expect(projects.find((p) => p.slug === 'crazy-eights')?.status).toBe('prototype')
+    expect(projects.find((p) => p.slug === 'crazy-eights')?.status).toBe('live')
     expect(projects.find((p) => p.slug === 'edustack')?.stack.map((x) => x.name)).toContain('HTML, CSS, vanilla JavaScript modules')
     expect(projects.find((p) => p.slug === 'fiscalstack-web')?.stack.map((x) => x.name)).toContain('PostgreSQL, Drizzle ORM')
   })

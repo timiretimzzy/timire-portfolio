@@ -85,10 +85,19 @@
 
 .entry {
   display: grid;
-  gap: 0.25rem;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 0.25rem 0.65rem;
   padding: 0.9rem 0;
   border-bottom: var(--rule-hair);
   text-decoration: none;
+}
+
+.entry > :not(:first-child) {
+  grid-column: 2;
+}
+
+.entry > :first-child {
+  grid-row: 1 / span 3;
 }
 
 .entry:hover .entryTitle {

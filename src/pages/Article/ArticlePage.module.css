@@ -5,9 +5,21 @@
 }
 
 .head {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0 1rem;
   margin-bottom: 2.5rem;
   padding-bottom: 1.75rem;
   border-bottom: 2px solid var(--ink);
+}
+
+.head > :not(:first-child) {
+  grid-column: 2;
+}
+
+.head > :first-child {
+  grid-row: 1 / span 3;
+  margin-top: 0.1rem;
 }
 
 .meta {

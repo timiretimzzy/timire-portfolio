@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import type { Project } from '../../data/types'
 import { kindLabels, statusLabels } from '../../data/projects'
 import { EvidenceMark } from '../Evidence/EvidenceMark'
+import { ProjectArtwork } from '../ProjectArtwork/ProjectArtwork'
 import styles from './PartsList.module.css'
 
 interface Props {
@@ -44,9 +45,12 @@ export function PartsList({ projects, caption, mark }: Props) {
                 {String(p.item).padStart(2, '0')}
               </td>
               <th scope="row" className={styles.part}>
-                <Link to={`/projects/${p.slug}`} className={styles.partLink}>
-                  {p.name}
-                </Link>
+                <div className={styles.partHead}>
+                  <ProjectArtwork project={p} variant="mark" />
+                  <Link to={`/projects/${p.slug}`} className={styles.partLink}>
+                    {p.name}
+                  </Link>
+                </div>
                 <span className={styles.summary}>{p.summary}</span>
               </th>
               <td className={styles.colKind} data-label="Kind">

@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { EditorialGlyph } from '../../components/ProjectArtwork/ProjectArtwork'
 import { marked } from 'marked'
 import { articleBySlug, kindLabels } from '../../data/articles'
 import { projectBySlug } from '../../data/projects'
@@ -53,6 +54,7 @@ export default function ArticlePage() {
 
       <article className={styles.article}>
         <header className={styles.head}>
+          <EditorialGlyph kind={article.kind} />
           <p className={styles.meta}>
             {kindLabels[article.kind]}
             {article.date && (

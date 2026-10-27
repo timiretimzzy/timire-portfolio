@@ -472,6 +472,7 @@ const allProjectRecords: Project[] = [
       { alt: 'Reserved plate: ClubStack member account or cashier screen.', caption: 'Member account or cashier screen.', nature: 'awaiting' },
     ],
     related: ['fiscalstack-restaurant', 'fiscalstack-engine', 'chaos-cup'],
+    diagram: 'clubstack-architecture',
   },
 
   /* ------------------------------------------------------------------ */
@@ -534,7 +535,7 @@ const allProjectRecords: Project[] = [
     kind: 'engineering',
     mechanisms: ['B'],
     status: 'prototype',
-    statusEvidence: 'stated',
+    statusEvidence: 'inspected',
     summary: 'An early-stage support platform, with the scaffold in place and the actual service still to be built. The file is open; the evidence is not yet a product.',
     accent: 'ink',
     role: { body: 'The subject identifies Supporta as an experimental project. The inspected repository is an application scaffold rather than a finished service.' },
@@ -663,7 +664,13 @@ const allProjectRecords: Project[] = [
       awaiting: ['Controls and scoring, in your words.'],
     },
     constraints: { awaiting: ['Platform and engine.'] },
-    architecture: { awaiting: ['Implementation, and how the global leaderboard is stored.'] },
+    architecture: {
+      body: 'The browser keeps play local and sends scores, daily challenges, wallet actions and events to a same-origin Node API. That service stores shared records in a dedicated PostgreSQL database; the game does not send database credentials to the browser. Payment initiation remains unavailable until merchant credentials are configured.',
+      facts: [
+        f('The deployed Node API runs as an isolated service on loopback and writes to its own PostgreSQL database and application role.'),
+        f('Paynow credentials are not configured in the public service; payment initiation is intentionally disabled.'),
+      ],
+    },
     decisions: { awaiting: ['A design decision that changed how it plays.'] },
     challenges: { awaiting: ['Something that was hard to get right.'] },
     results: { awaiting: ['Anything publishable about players or the leaderboard.'] },
@@ -673,6 +680,7 @@ const allProjectRecords: Project[] = [
       { src: img('illustrations/stacked-cover.png'), alt: 'Dithered cover-style illustration of a leaning tower of slabs.', caption: 'Cover illustration made for this study. Not a game capture.', nature: 'illustration', width: 480, height: 300 },
     ],
     related: ['speed-roulette', 'typerace'],
+    diagram: 'stacked-architecture',
     experiment: { playable: 'playable', tagline: 'How high can you go? Lower than you think, the first ten times.' },
   },
 
@@ -699,7 +707,12 @@ const allProjectRecords: Project[] = [
       awaiting: ['How the timing is measured and how cheating is handled.'],
     },
     constraints: { awaiting: ['Platform and engine.'] },
-    architecture: { awaiting: ['Implementation: realtime chat and online count, leaderboard storage.'] },
+    architecture: {
+      body: 'The browser sends leaderboard, race, chat and room activity to a same-origin Node API. The service persists shared game records in a dedicated PostgreSQL database. The reaction test itself remains in the browser; the server handles shared records and room features.',
+      facts: [
+        f('The deployed Node API runs as an isolated service on loopback and uses its own PostgreSQL database and application role.'),
+      ],
+    },
     decisions: { awaiting: ['Why rounds of five, and why averages rather than a best single time.'] },
     challenges: { awaiting: ['Something hard, e.g. timing accuracy across devices.'] },
     results: { awaiting: ['Anything publishable about players or the leaderboard.'] },
@@ -710,6 +723,7 @@ const allProjectRecords: Project[] = [
     ],
     related: ['stacked', 'typerace'],
     experiment: { playable: 'playable', tagline: 'Tap to arm, then hit green. Five times. The leaderboard accepts no excuses.' },
+    diagram: 'speed-roulette-architecture',
   },
 
   /* ------------------------------------------------------------------ */
@@ -999,8 +1013,8 @@ const allProjectRecords: Project[] = [
     name: 'Crazy Eights Arcade',
     kind: 'game',
     mechanisms: ['E', 'B'],
-    status: 'prototype',
-    statusEvidence: 'stated',
+    status: 'live',
+    statusEvidence: 'verified',
     summary: 'A card table for one or more: play against local AI, or invite people to a private online game. Still experimental; the table is being dealt, not declared tournament-ready.',
     accent: 'signal',
     role: { body: 'An experimental game project the subject is preparing for publication, as reported by the subject.' },
@@ -1014,25 +1028,34 @@ const allProjectRecords: Project[] = [
       ],
     },
     architecture: {
-      body: 'The client is built with React, TypeScript and Vite. Online sessions use Supabase database and Edge Function components; local solo play does not require the online backend.',
+      body: 'The React, TypeScript and Vite client keeps solo play available locally. Private online tables use a Node API, which owns sessions, game rules, turn validation and private-hand filtering before persisting shared state to a dedicated PostgreSQL database.',
+      facts: [
+        f('The deployed API runs as an isolated loopback service and uses a dedicated PostgreSQL database role.'),
+        f('Online sessions use signed anonymous cookies and CSRF checks; game state is returned with opponents’ hands omitted.'),
+      ],
     },
     decisions: {
       body: 'Solo play stays available without a backend, while the online table is an optional mode. The game rules and server-side actions keep the shared table from becoming a shared trust exercise.',
     },
     challenges: {
-      body: 'Multiplayer means controlling who can see private hands and who can change the game state. The repository includes database policies and server-side functions for those boundaries; online deployment still requires its Supabase setup.',
+      body: 'Multiplayer means controlling who can see private hands and who can change the game state. The server validates player, host and turn permissions, and online sessions are protected by signed cookies and CSRF checks.',
     },
     results: {
-      body: 'The repository describes a deployment-ready experiment, but no public deployment is claimed here. The subject plans to publish it at timire.co.zw/crazy-eights.',
+      body: 'The game is live at timire.co.zw/crazy-eights. Solo AI play and the self-hosted online API have been smoke-tested; the project remains an experiment rather than a tournament-ready release.',
+      facts: [
+        v('The public Crazy Eights route, a solo AI game, and the online API session endpoint were checked on 27 October 2026.'),
+      ],
     },
     stack: [
       { name: 'React, TypeScript, Vite', evidence: 'inspected' },
-      { name: 'Supabase client, database and Edge Functions', evidence: 'inspected' },
+      { name: 'Node.js API, PostgreSQL', evidence: 'inspected' },
+      { name: 'Signed sessions, CSRF protection', evidence: 'inspected' },
     ],
-    links: [{ label: 'Planned Crazy Eights route', href: places.crazyEights, kind: 'other' }],
+    links: [{ label: 'Play Crazy Eights', href: places.crazyEights, kind: 'product' }],
     plates: [],
     related: ['the-interrogation', 'stacked', 'speed-roulette'],
-    experiment: { playable: 'prototype', tagline: 'A private table, a local opponent and one more card to get rid of.' },
+    experiment: { playable: 'playable', tagline: 'A private table, a local opponent and one more card to get rid of.' },
+    diagram: 'crazy-eights-architecture',
   },
 ]
 

@@ -1,6 +1,12 @@
 import styles from './TechnicalDiagram.module.css'
 
-type Id = 'fiscal-problem-space' | 'zivvvo-layers'
+type Id =
+  | 'fiscal-problem-space'
+  | 'zivvvo-layers'
+  | 'clubstack-architecture'
+  | 'crazy-eights-architecture'
+  | 'stacked-architecture'
+  | 'speed-roulette-architecture'
 
 function Box({ x, y, w, h, title, sub, strong }: { x: number; y: number; w: number; h: number; title: string; sub?: string; strong?: boolean }) {
   return (
@@ -82,6 +88,96 @@ export function TechnicalDiagram({ id }: { id: Id }) {
           valid fiscal documents even when the network is down. Each product sheet describes how that product
           answers it.
         </figcaption>
+      </figure>
+    )
+  }
+
+  if (id !== 'zivvvo-layers') {
+    const diagram = {
+      'clubstack-architecture': {
+        title: 'ClubStack: one local club system, modular inside',
+        description:
+          'A terminal front end sends club operations to a modular .NET API, which uses PostgreSQL. Hardware is reached through adapters. The installation is on the club network and does not depend on a cloud service for core operation.',
+        caption:
+          'Fig. 4. ClubStack keeps business modules in one application and puts device-specific behaviour behind adapters. The boundary around the system is the club network, not a cloud dependency.',
+        boxes: [
+          { x: 16, y: 70, w: 205, h: 72, title: 'Terminal', sub: 'React · TypeScript · WebView2' },
+          { x: 298, y: 70, w: 205, h: 72, title: 'Modular API', sub: '.NET 10 · shared transactions' },
+          { x: 580, y: 70, w: 205, h: 72, title: 'Club database', sub: 'PostgreSQL · EF Core' },
+          { x: 298, y: 164, w: 205, h: 54, title: 'Device adapters', sub: 'printer · drawer · scanner' },
+        ],
+        arrows: ['M 221 106 H 296', 'M 503 106 H 578', 'M 400 142 V 162'],
+        note: 'One club network · core workflows local-first',
+      },
+      'crazy-eights-architecture': {
+        title: 'Crazy Eights: private table, server-owned state',
+        description:
+          'The browser can play locally against AI. Online players use signed sessions to call a Node API, which checks turns and permissions, filters private hands, and stores shared game state in PostgreSQL.',
+        caption:
+          'Fig. 5. Solo play stays on the device. At an online table, the API is the authority: it validates actions and returns each player only their own hand.',
+        boxes: [
+          { x: 16, y: 76, w: 220, h: 76, title: 'Browser client', sub: 'local AI or online table' },
+          { x: 290, y: 76, w: 220, h: 76, title: 'Game API', sub: 'session · rules · turn checks' },
+          { x: 564, y: 76, w: 220, h: 76, title: 'PostgreSQL', sub: 'games · turns · private hands' },
+        ],
+        arrows: ['M 236 114 H 288', 'M 510 114 H 562', 'M 400 156 C 400 210, 126 210, 126 156'],
+        note: 'Signed session + CSRF check · no browser database credentials',
+      },
+      'stacked-architecture': {
+        title: 'STACKED: local play, server-backed shared records',
+        description:
+          'The browser runs the game and sends shared-score and wallet actions to a Node API. The API reads and writes a dedicated PostgreSQL database. A separate Paynow path is present but disabled until merchant credentials are configured.',
+        caption:
+          'Fig. 6. The game loop does not wait for the network. Scores, daily entries and wallet operations use the STACKED service; payment initiation is deliberately gated.',
+        boxes: [
+          { x: 16, y: 76, w: 220, h: 76, title: 'Browser game', sub: 'play · local progress' },
+          { x: 290, y: 76, w: 220, h: 76, title: 'STACKED API', sub: 'scores · daily · wallet' },
+          { x: 564, y: 76, w: 220, h: 76, title: 'PostgreSQL', sub: 'isolated game database' },
+          { x: 310, y: 166, w: 180, h: 48, title: 'Paynow', sub: 'disabled until configured' },
+        ],
+        arrows: ['M 236 114 H 288', 'M 510 114 H 562', 'M 400 156 V 164'],
+        note: 'Payment requests remain unavailable until merchant credentials are installed',
+      },
+      'speed-roulette-architecture': {
+        title: 'Speed Roulette: timed play and shared records',
+        description:
+          'The browser measures reaction rounds and sends leaderboard, race, chat and room requests to a Node API. Shared records are stored in the dedicated Speed Roulette PostgreSQL database.',
+        caption:
+          'Fig. 7. Timing remains in the browser; the API handles shared game features and persists their records separately from the other game databases.',
+        boxes: [
+          { x: 16, y: 76, w: 220, h: 76, title: 'Browser games', sub: 'reaction · TypeRace' },
+          { x: 290, y: 76, w: 220, h: 76, title: 'Speed API', sub: 'scores · rooms · chat' },
+          { x: 564, y: 76, w: 220, h: 76, title: 'PostgreSQL', sub: 'separate game database' },
+        ],
+        arrows: ['M 236 114 H 288', 'M 510 114 H 562'],
+        note: 'One game service and database · isolated from STACKED and Crazy Eights',
+      },
+    }[id]
+
+    return (
+      <figure className={styles.fig}>
+        <div className={styles.stamp}>System drawing</div>
+        <div className={styles.scroll} tabIndex={0} role="region" aria-label="System diagram, scrollable on narrow screens">
+          <svg viewBox="0 0 800 260" className={styles.svg} role="img" aria-labelledby={`${id}-title ${id}-description`}>
+            <title id={`${id}-title`}>{diagram.title}</title>
+            <desc id={`${id}-description`}>{diagram.description}</desc>
+            <Head />
+            {diagram.boxes.map(({ x, y, w, h, title, sub }) => (
+              <Box key={title} x={x} y={y} w={w} h={h} title={title} sub={sub} strong={title.includes('API')} />
+            ))}
+            {diagram.arrows.map((d) => (
+              <Arrow key={d} d={d} dashed={d.includes('C 400 210')} />
+            ))}
+            <path d="M 14 226 H 786" className="d-zone" />
+            <text x={20} y={248} className="d-note">
+              {diagram.note}
+            </text>
+            <text x={14} y={34} className="d-label">
+              {diagram.title}
+            </text>
+          </svg>
+        </div>
+        <figcaption className={styles.caption}>{diagram.caption}</figcaption>
       </figure>
     )
   }
