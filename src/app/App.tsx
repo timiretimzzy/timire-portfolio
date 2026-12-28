@@ -15,7 +15,9 @@ import NotFoundPage from '../pages/NotFound/NotFoundPage'
 // chunk arrives. Only the article reader (which carries the Markdown parser)
 // loads on demand.
 const ArticlePage = lazy(() => import('../pages/Article/ArticlePage'))
-const AdminPage = lazy(() => import('../pages/Admin/AdminPage'))
+
+// The control room is built in only when its service is running (VITE_CMS=on).
+const AdminPage = import.meta.env.VITE_CMS === 'on' ? lazy(() => import('../pages/Admin/AdminPage')) : null
 
 export function AppRoutes() {
   return (
@@ -43,7 +45,7 @@ export function AppRoutes() {
 export function App() {
   const adminHost = window.location.hostname === 'admin.timire.co.zw'
   const adminPath = window.location.pathname === '/admin' || window.location.pathname.startsWith('/admin/')
-  if (adminHost || adminPath) {
+  if (AdminPage && (adminHost || adminPath)) {
     return (
       <Suspense fallback={<div aria-busy="true" />}>
         <AdminPage />

@@ -18,7 +18,7 @@ import { loadPublishedContent } from './data/runtimeContent'
 async function start() {
   const isAdminLocation = window.location.hostname === 'admin.timire.co.zw' ||
     window.location.pathname === '/admin' || window.location.pathname.startsWith('/admin/')
-  if (import.meta.env.PROD && !isAdminLocation) {
+  if (import.meta.env.VITE_CMS === 'on' && import.meta.env.PROD && !isAdminLocation) {
     try {
       await loadPublishedContent()
     } catch (error) {

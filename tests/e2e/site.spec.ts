@@ -18,19 +18,12 @@ const ROUTES = [
   { path: '/contact', title: /^Contact/, h1: /The Next Variable/ },
 ]
 
-/** The preview server has no content service, so the site falls back to its bundled content and says so. */
-const CMS = '/api/cms/public-content'
-const CMS_FALLBACK = 'Could not load the latest published portfolio content; showing the bundled edition.'
-
 function watchErrors(page: Page) {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(String(e)))
-  page.on('console', (m) => {
-    if (m.type() !== 'error' || m.location().url.endsWith(CMS) || m.text().startsWith(CMS_FALLBACK)) return
-    errors.push(m.text())
-  })
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
   page.on('requestfailed', (r) => errors.push(`failed: ${r.url()}`))
-  page.on('response', (r) => r.status() >= 400 && !r.url().endsWith(CMS) && errors.push(`${r.status()} ${r.url()}`))
+  page.on('response', (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`))
   return errors
 }
 
@@ -59,6 +52,17 @@ for (const r of ROUTES) {
     expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
   })
 }
+
+test('the public build has no admin desk, no content request and a tab icon on every address', async ({ page }) => {
+  const requests: string[] = []
+  page.on('request', (r) => requests.push(new URL(r.url()).pathname))
+  await page.goto('/admin')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/missing from the binder/)
+  await expect(page.locator('input[type="password"]')).toHaveCount(0)
+  await page.goto('/projects/kombi-empire')
+  expect(await page.locator('link[rel="icon"]').evaluate((l) => new URL((l as HTMLLinkElement).href).pathname)).toBe('/favicon.svg')
+  expect(requests.filter((r) => r.startsWith('/api/'))).toEqual([])
+})
 
 test('every project sheet and article resolves', async ({ page }) => {
   await page.goto('/projects')

@@ -39,6 +39,9 @@ must fall back to `index.html`:
 
 ## Owner CMS
 
+The CMS is left out of the public build until its service is running. Build with
+`VITE_CMS=on npm run build` to include the editor and load published content.
+
 The private editor is served at `admin.timire.co.zw`. It uses a dedicated
 PostgreSQL database, a single owner account, server-side sessions, and a
 separate media directory. There is no public signup or third-party identity

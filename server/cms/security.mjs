@@ -78,7 +78,9 @@ export function validateContent(value) {
     if (!project.links.every((link) => isRecord(link) && hasText(link, 'label') && safeHref(link.href) && linkKinds.has(link.kind))) {
       return `Project "${project.slug}" has an invalid link.`
     }
-    if (!project.plates.every((plate) => isRecord(plate) && hasText(plate, 'alt') && hasText(plate, 'caption') &&
+    if (!project.plates.every((plate) => isRecord(plate) &&
+        // Reserved frames are never published, so they need no description yet.
+        (plate.nature === 'awaiting' || hasText(plate, 'alt')) && hasText(plate, 'caption') &&
         plateKinds.has(plate.nature) && (plate.src === undefined || safeHref(plate.src)))) {
       return `Project "${project.slug}" has an invalid image plate.`
     }
@@ -136,7 +138,8 @@ export function decodeImage(type, encoded) {
     throw new Error('Choose a valid JPEG, PNG or WebP image.')
   }
   if (encoded.length > 4 * Math.ceil((5 * 1024 * 1024) / 3)) throw new Error('Images must be no larger than 5 MB.')
-  if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded)) {
+  // A grouped pattern overflows the stack on multi-megabyte images, so check length and characters apart.
+  if (encoded.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(encoded)) {
     throw new Error('Choose a valid JPEG, PNG or WebP image.')
   }
   const buffer = Buffer.from(encoded, 'base64')
