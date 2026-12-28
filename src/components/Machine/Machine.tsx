@@ -17,6 +17,9 @@ const PARTS = [
   'Drive shaft to readout unit',
 ]
 
+/** Entries printed before the tape is torn off; the rest are on the parts list. */
+const TAPE_LENGTH = 8
+
 /**
  * The Timire Machine (Fig. 1 on the front sheet).
  *
@@ -107,7 +110,7 @@ export function Machine() {
             <p className={styles.crtLine}>Part: {mech.partName}</p>
             <p className={styles.crtSummary}>{mech.summary}</p>
             <p className={styles.crtLine}>
-              {tape.length} {tape.length === 1 ? 'entry' : 'entries'} on the tape
+              {tape.length} {tape.length === 1 ? 'entry' : 'entries'} on file
             </p>
           </div>
 
@@ -147,7 +150,7 @@ export function Machine() {
             <span>{mech.label}</span>
           </h2>
           <ol className={styles.tape}>
-            {tape.map((p) => (
+            {tape.slice(0, TAPE_LENGTH).map((p) => (
               <li key={p.slug}>
                 <Link to={`/projects/${p.slug}`} className={styles.tapeLink}>
                   <span className={styles.tapeItem}>No. {String(p.item).padStart(2, '0')}</span>
@@ -161,7 +164,9 @@ export function Machine() {
             ))}
           </ol>
           <Link to={`/projects?m=${mech.id}`} className="go">
-            Parts list for mechanism {mech.id}
+            {tape.length > TAPE_LENGTH
+              ? `${tape.length - TAPE_LENGTH} more on the parts list for ${mech.id}`
+              : `Parts list for mechanism ${mech.id}`}
           </Link>
         </div>
       </div>

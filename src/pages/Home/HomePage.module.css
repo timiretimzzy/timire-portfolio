@@ -213,3 +213,29 @@
 .partsMore {
   margin: 1.2rem 0 0;
 }
+
+/* ---------- Latest work ---------- */
+.latest {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 2rem var(--gutter);
+}
+
+.latest li {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+.latest img {
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.latest p {
+  margin: 0;
+}

@@ -79,9 +79,9 @@ const allProjectRecords: Project[] = [
       { label: 'fiscalstack.co.ls', href: places.fiscalstackLs, kind: 'company' },
     ],
     plates: [
-      { alt: 'Reserved plate for the FiscalStack logo and product overview.', caption: 'FiscalStack brand plate. The company\u2019s own logo goes here, unaltered.', nature: 'awaiting' },
+      { src: img('fiscalstack/brand/01-site.webp'), alt: 'FiscalStack Zimbabwe home page with the headline Get Fiscalised and Keep Your Business Compliant.', caption: 'The company site for Zimbabwe.', nature: 'screenshot', width: 1440, height: 738 },
     ],
-    related: ['fiscalstack-engine', 'fiscalstack-retail', 'fiscalstack-restaurant', 'fiscalstack-fieldpos', 'fiscalstack-web', 'fiscalstack-lesotho', 'fiscalstack-integrations', 'clubstack', 'edustack'],
+    related: ['fiscalstack-engine', 'fiscalstack-retail', 'fiscalstack-restaurant', 'fiscalstack-fieldpos', 'fiscalstack-web', 'fiscalstack-lesotho', 'fiscalstack-integrations', 'fiscalstack-online-store', 'butchery-pos', 'clubstack', 'edustack'],
     diagram: 'fiscal-problem-space',
   },
 
@@ -339,7 +339,7 @@ const allProjectRecords: Project[] = [
       { name: 'WPF', evidence: 'inspected' },
     ],
     links: [{ label: 'fiscalstack.co.ls', href: places.fiscalstackLs, kind: 'company' }],
-    plates: [{ alt: 'Reserved plate: FiscalStack Lesotho POS checkout in maloti.', caption: 'Checkout, Lesotho edition.', nature: 'awaiting' }],
+    plates: [{ src: img('fiscalstack/lesotho/01-site.webp'), alt: 'FiscalStack Lesotho home page beside a sample fiscal receipt in maloti.', caption: 'The Lesotho site, with a sample receipt.', nature: 'screenshot', width: 1440, height: 729 }],
     related: ['fiscalstack-retail', 'fiscalstack-engine', 'fiscalstack'],
   },
 
@@ -359,7 +359,7 @@ const allProjectRecords: Project[] = [
       awaiting: ['Confirm role and whether anyone else worked on it.'],
     },
     problem: {
-      body: 'People preparing for the VID provisional licence theory test mostly study on a phone, on data that is expensive when it exists. A study tool that needs a connection for every question stops working exactly when there are twenty minutes to kill. Zivvvo keeps       The practice loop works on the device, explains answers and returns attention to topics that need more study.',
+      body: 'People preparing for the VID provisional licence theory test mostly study on a phone, on data that is expensive when it exists. A study tool that needs a connection for every question stops working exactly when there are twenty minutes to kill. Zivvvo keeps working. The practice loop runs on the device, explains answers and returns attention to topics that need more study.',
     },
     constraints: {
       facts: [
@@ -398,6 +398,7 @@ const allProjectRecords: Project[] = [
     ],
     links: [{ label: 'zivvvo.co.zw', href: places.zivvvo, kind: 'product' }],
     plates: [
+      { src: img('zivvvo/01-site.webp'), alt: 'Zivvvo welcome page listing 1,200 or more exam questions, explanations, offline use and study plans.', caption: 'The welcome page.', nature: 'screenshot', width: 1008, height: 864 },
       { src: img('illustrations/zivvvo-signs.png'), alt: 'Dithered illustration of three road signs: a give-way triangle, a no-entry disc and a stop octagon.', caption: 'Illustration, not a screenshot. Road signs, because that is what the test is about.', nature: 'illustration', width: 480, height: 300 },
       { alt: 'Reserved plate: Zivvvo practice question on a phone.', caption: 'A practice question on a phone.', nature: 'awaiting' },
       { alt: 'Reserved plate: Zivvvo mistake review screen.', caption: 'Reviewing mistakes.', nature: 'awaiting' },
@@ -523,7 +524,7 @@ const allProjectRecords: Project[] = [
       { name: 'Static hosting', evidence: 'inspected' },
     ],
     links: [{ label: 'edustack.co.zw', href: places.edustack, kind: 'product' }],
-    plates: [{ alt: 'Reserved plate: EduStack interface.', caption: 'Interface to follow.', nature: 'awaiting' }],
+    plates: [{ src: img('edustack/01-sign-in.webp'), alt: 'EduStack sign-in page with login ID and password fields.', caption: 'The sign-in portal. School records stay behind it.', nature: 'screenshot', width: 1008, height: 630 }],
     related: ['clubstack', 'zivvvo', 'brain-bunchy'],
   },
 
@@ -677,6 +678,7 @@ const allProjectRecords: Project[] = [
     stack: [],
     links: [{ label: 'Play STACKED', href: places.stacked, kind: 'product' }],
     plates: [
+      { src: img('games/stacked/01-play.webp'), alt: 'STACKED in play: seven coloured slabs, each slightly narrower than the one below.', caption: 'In play. Already going wrong.', nature: 'screenshot', width: 768, height: 640 },
       { src: img('illustrations/stacked-cover.png'), alt: 'Dithered cover-style illustration of a leaning tower of slabs.', caption: 'Cover illustration made for this study. Not a game capture.', nature: 'illustration', width: 480, height: 300 },
     ],
     related: ['speed-roulette', 'typerace'],
@@ -719,6 +721,7 @@ const allProjectRecords: Project[] = [
     stack: [],
     links: [{ label: 'Play Reaction Speed Roulette', href: places.speedRoulette, kind: 'product' }],
     plates: [
+      { src: img('games/speed-roulette/01-play.webp'), alt: 'Reaction Speed Roulette during a round: a red screen reading wait for it.', caption: 'Red means wait. This is where most people fail.', nature: 'screenshot', width: 1280, height: 800 },
       { src: img('illustrations/roulette-cover.png'), alt: 'Dithered cover-style illustration of a roulette wheel seen from above, with a ball near the rim.', caption: 'Cover illustration made for this study. Not a game capture.', nature: 'illustration', width: 480, height: 300 },
     ],
     related: ['stacked', 'typerace'],
@@ -826,7 +829,7 @@ const allProjectRecords: Project[] = [
     results: { awaiting: ['Anything publishable: attendance, tickets issued, events run.'] },
     stack: [],
     links: [{ label: 'chaoscup.co.zw', href: places.chaosCup, kind: 'product' }],
-    plates: [{ alt: 'Reserved plate: Chaos Cup site or event photograph.', caption: 'Site screenshot or event photograph to follow.', nature: 'awaiting' }],
+    plates: [{ src: img('chaos-cup/01-site.webp'), alt: 'Chaos Cup event page with hand-drawn lettering, the date 26 September 2026 and coloured buttons.', caption: 'The event site.', nature: 'screenshot', width: 1440, height: 900 }],
     related: ['chaos-verify', 'brain-bunchy', 'clubstack'],
   },
   /* ------------------------------------------------------------------ */
@@ -865,7 +868,7 @@ const allProjectRecords: Project[] = [
     challenges: {
       body: 'The public record stops at what the checked files show: screens and packaging for multiple clients. Device support, fiscalisation behaviour, offline guarantees and operational use need separate evidence before they belong in the catalogue.',
     },
-    results: { body: 'The repository contains active product code and platform build configuration. This sheet does not claim a live rollout or customer adoption.' },
+    results: { body: 'The FiscalStack site offers an Android build for download. This sheet does not claim customer figures.' },
     stack: [
       { name: 'Expo, React Native, TypeScript', evidence: 'inspected' },
       { name: 'Electron, React, TypeScript', evidence: 'inspected' },
@@ -874,7 +877,10 @@ const allProjectRecords: Project[] = [
       { name: 'Supabase client libraries', evidence: 'inspected' },
     ],
     links: [{ label: 'fiscalstack.co.zw', href: places.fiscalstackZw, kind: 'company' }],
-    plates: [{ alt: 'Reserved plate: FieldPOS on an Android phone.', caption: 'FieldPOS on a phone.', nature: 'awaiting' }],
+    plates: [
+      { src: img('fiscalstack/fieldpos/01-mobile.webp'), alt: 'FieldPOS on a phone: a product list with quantity buttons and a cart total of 39 dollars.', caption: 'Selling from a phone. Demonstration data.', nature: 'screenshot', width: 816, height: 1600 },
+      { src: img('fiscalstack/fieldpos/02-ticketing.webp'), alt: 'FieldPOS bus ticketing on a phone, with buttons to issue a ticket and end a trip.', caption: 'Bus ticketing for conductors. Demonstration data.', nature: 'screenshot', width: 739, height: 1600 },
+    ],
     related: ['fiscalstack-retail', 'fiscalstack-engine', 'fiscalstack-web', 'fiscalstack'],
   },
   {
@@ -884,9 +890,9 @@ const allProjectRecords: Project[] = [
     parent: 'fiscalstack',
     kind: 'commercial',
     mechanisms: ['A', 'B', 'D'],
-    status: 'in-development',
-    statusEvidence: 'inspected',
-    summary: 'A broad business platform with routes for invoicing, inventory, purchasing, manufacturing, accounting, reports, point of sale and bus ticketing. One menu; several industries.',
+    status: 'live',
+    statusEvidence: 'verified',
+    summary: 'The whole back office in a browser: fiscal invoicing, stock, purchasing, manufacturing, accounting, payroll, reports, point of sale and bus ticketing. One menu; several industries.',
     accent: 'cobalt',
     role: { body: 'Product engineering under FiscalStack Solutions, as reported by the subject.' },
     problem: {
@@ -900,7 +906,10 @@ const allProjectRecords: Project[] = [
     },
     architecture: {
       facts: [
+        v('The public site at fiscalstack.co.zw offers sign-in, registration, pricing and a product demonstration.'),
         f('The web client uses React, TypeScript and Vite.'),
+        f('Payroll covers currency rules, payslips, bank export and payment matching. Accounting covers the general ledger, receivables, payables and financial reports.'),
+        f('Outside software can submit invoices and credit notes for fiscalisation through an API.'),
         f('The API is built with Node.js and Express; PostgreSQL persistence is accessed through Drizzle ORM.'),
         f('The repository includes separate Expo/React Native mobile and Electron desktop POS clients, described on the FieldPOS sheet.'),
       ],
@@ -912,7 +921,7 @@ const allProjectRecords: Project[] = [
       body: 'The visible scope crosses accounts, stock, sales, manufacturing and transport. Keeping each workflow legible while reusing the same user and permission model is the engineering problem recorded in the source.',
     },
     results: {
-      body: 'The repository contains client routes, API code, shared permission definitions and client packages. This sheet describes the implementation surface, not a verified production rollout or customer count.',
+      body: 'Live at fiscalstack.co.zw and under active development. Customer numbers are not published here.',
     },
     stack: [
       { name: 'React, TypeScript, Vite', evidence: 'inspected' },
@@ -921,7 +930,13 @@ const allProjectRecords: Project[] = [
       { name: 'Supabase client libraries', evidence: 'inspected' },
     ],
     links: [{ label: 'FiscalStack Solutions', href: places.fiscalstackZw, kind: 'company' }],
-    plates: [],
+    plates: [
+      { src: img('fiscalstack/web/01-dashboard.webp'), alt: 'FiscalStack Web dashboard with sales totals, a sales trend, quick actions and recent invoices.', caption: 'The dashboard. All figures are demonstration data.', nature: 'screenshot', width: 1440, height: 900 },
+      { src: img('fiscalstack/web/02-invoicing.webp'), alt: 'FiscalStack Web invoice list with fiscal and payment status for each invoice.', caption: 'Invoices, with their fiscal status.', nature: 'screenshot', width: 1440, height: 900 },
+      { src: img('fiscalstack/web/03-ledger.webp'), alt: 'FiscalStack Web general ledger with equal total debits and credits.', caption: 'The general ledger, balanced.', nature: 'screenshot', width: 1440, height: 900 },
+      { src: img('fiscalstack/web/04-stock.webp'), alt: 'FiscalStack Web stock ledger showing the quantity before and after each movement.', caption: 'Every stock movement, before and after.', nature: 'screenshot', width: 1440, height: 900 },
+      { src: img('fiscalstack/web/05-pos.webp'), alt: 'FiscalStack Web point of sale with a product grid and the current order.', caption: 'Point of sale in the browser.', nature: 'screenshot', width: 1440, height: 900 },
+    ],
     related: ['fiscalstack', 'fiscalstack-fieldpos', 'fiscalstack-engine', 'fiscalstack-retail'],
   },
   {
@@ -963,7 +978,7 @@ const allProjectRecords: Project[] = [
       { name: 'Static client-side deployment', evidence: 'inspected' },
     ],
     links: [{ label: 'Open The Interrogation test build', href: places.interrogation, kind: 'product' }],
-    plates: [],
+    plates: [{ src: img('interrogation/01-case.webp'), alt: 'The Interrogation case briefing: a passenger has vanished from a night train.', caption: 'A case briefing. No spoilers.', nature: 'screenshot', width: 768, height: 448 }],
     related: ['crazy-eights', 'stacked'],
     experiment: { playable: 'prototype', tagline: 'Interview first. Accuse only after the stories stop agreeing.' },
   },
@@ -1004,7 +1019,7 @@ const allProjectRecords: Project[] = [
       { name: 'Static-site deployment', evidence: 'stated' },
     ],
     links: [{ label: 'Visit Tee & Co.', href: places.teeCo, kind: 'product' }],
-    plates: [],
+    plates: [{ src: img('tee-and-co/01-home.webp'), alt: 'Tee and Co. home page with the headline Running a business is hard enough.', caption: 'The home page.', nature: 'screenshot', width: 1440, height: 900 }],
     related: ['fiscalstack-web', 'the-interrogation'],
   },
   {
@@ -1028,14 +1043,14 @@ const allProjectRecords: Project[] = [
       ],
     },
     architecture: {
-      body: 'The React, TypeScript and Vite client keeps solo play available locally. Private online tables use a Node API, which owns sessions, game rules, turn validation and private-hand filtering before persisting shared state to a dedicated PostgreSQL database.',
+      body: 'The React, TypeScript and Vite client offers solo games against AI and private online tables. Both use a Node API, which owns sessions, game rules, turn validation and private-hand filtering before persisting shared state to a dedicated PostgreSQL database.',
       facts: [
         f('The deployed API runs as an isolated loopback service and uses a dedicated PostgreSQL database role.'),
         f('Online sessions use signed anonymous cookies and CSRF checks; game state is returned with opponents’ hands omitted.'),
       ],
     },
     decisions: {
-      body: 'Solo play stays available without a backend, while the online table is an optional mode. The game rules and server-side actions keep the shared table from becoming a shared trust exercise.',
+      body: 'Solo and shared tables follow the same rules. The game rules and server-side actions keep the shared table from becoming a shared trust exercise.',
     },
     challenges: {
       body: 'Multiplayer means controlling who can see private hands and who can change the game state. The server validates player, host and turn permissions, and online sessions are protected by signed cookies and CSRF checks.',
@@ -1052,18 +1067,354 @@ const allProjectRecords: Project[] = [
       { name: 'Signed sessions, CSRF protection', evidence: 'inspected' },
     ],
     links: [{ label: 'Play Crazy Eights', href: places.crazyEights, kind: 'product' }],
-    plates: [],
+    plates: [{ src: img('games/crazy-eights/01-lobby.webp'), alt: 'Crazy Eights opening screen with buttons to play against AI or open a private table.', caption: 'The door to the card room.', nature: 'screenshot', width: 1008, height: 720 }],
     related: ['the-interrogation', 'stacked', 'speed-roulette'],
     experiment: { playable: 'playable', tagline: 'A private table, a local opponent and one more card to get rid of.' },
     diagram: 'crazy-eights-architecture',
   },
+  /* ------------------------------------------------------------------ */
+  {
+    slug: 'kombi-empire',
+    item: 23,
+    name: 'Kombi Empire',
+    kind: 'game',
+    mechanisms: ['E', 'B', 'D'],
+    status: 'live',
+    statusEvidence: 'verified',
+    summary: 'One ageing kombi, one rank, and a transport business to build out of them. A 3D management and driving game set on the real roads of Harare, played in the browser.',
+    accent: 'signal',
+    role: {
+      body: 'Creator and developer: game design, simulation, 3D rendering, world data, accounts and saves, testing, and the server it runs on.',
+    },
+    problem: {
+      body: 'Transport games are usually set in cities that nobody in Harare has ever driven through. Kombi Empire starts from the commuter omnibus: fares, fuel, conductors, rank marshals, roadblocks and potholes. The player runs the company from above, then climbs into the driver’s seat and works a route in person.',
+      facts: [
+        v('The public beta opens in a browser with no download, and offers both a management mode and a driving mode.'),
+        v('The game page lists sixteen Harare districts, a twelve-chapter campaign, and chase, hood and right-hand-drive cockpit cameras.'),
+      ],
+    },
+    constraints: {
+      facts: [
+        f('It has to run in an ordinary browser, on desktop and on a phone, without an install.'),
+        f('The simulation must stay testable without a screen, so it may not depend on the 3D layer or the page.'),
+        f('Management view is held under a budget of 120 draw calls.'),
+      ],
+    },
+    architecture: {
+      body: 'Three layers with a hard line between them. A pure TypeScript simulation owns the business: clock, demand, economy, employees, vehicles and routes. A Three.js layer draws whatever the simulation says is true. A Node.js service with PostgreSQL holds accounts and cloud saves.',
+      facts: [
+        f('Road geometry is built from OpenStreetMap data for Greater Harare, with elevated structures classified separately so flyovers are driven over and under correctly.'),
+        f('Vehicles, buildings and props are modelled in Blender and exported as compressed glTF.'),
+        f('Traffic keeps left, signals run in phases, and navigation follows the actual road network.'),
+      ],
+    },
+    decisions: {
+      facts: [
+        f('Business rules never import the renderer. The same engine runs in the game and in headless tests.'),
+        f('Saves are versioned, and older saves are migrated instead of discarded.'),
+        f('Releases are deployed as versioned builds, so a bad one can be rolled back.'),
+      ],
+    },
+    challenges: {
+      body: 'Real map data is not a road surface. Bridges, ramps and junctions arrive as lines, and a kombi needs a deck to drive on. The flyovers took a release of their own: the vehicle and camera have to know which level they are on, so that passing under a bridge does not lift the kombi on to it.',
+    },
+    results: {
+      body: 'In public beta. It is playable now, and still being changed.',
+      facts: [
+        f('The December 2026 changelog records 197 unit tests passing, alongside browser tests that measure frame rate and drive the reconstructed interchanges.'),
+      ],
+    },
+    stack: [
+      { name: 'TypeScript, Vite', evidence: 'inspected' },
+      { name: 'Three.js / WebGL', evidence: 'inspected' },
+      { name: 'Blender, glTF', evidence: 'inspected' },
+      { name: 'OpenStreetMap data', evidence: 'inspected' },
+      { name: 'Node.js, PostgreSQL', evidence: 'inspected' },
+      { name: 'Vitest, Playwright', evidence: 'inspected' },
+    ],
+    links: [{ label: 'Play Kombi Empire', href: places.kombiEmpire, kind: 'product' }],
+    plates: [
+      { src: img('kombi-empire/01-driving.webp'), alt: 'Kombi Empire driving mode: a white kombi seen from behind on Nelson Mandela Avenue in central Harare, with a minimap and speed readout.', caption: 'Driving mode, Nelson Mandela Avenue.', nature: 'screenshot', width: 1280, height: 720 },
+      { src: img('kombi-empire/02-rank.webp'), alt: 'Kombi Empire management mode: a green kombi loading passengers at a rank, beside a panel of its crew, fuel and earnings.', caption: 'Management mode. Loading at the rank.', nature: 'screenshot', width: 960, height: 540 },
+      { src: img('kombi-empire/03-garage.webp'), alt: 'Kombi Empire garage: a kombi on a turntable beside a list of wheels to buy.', caption: 'The garage, where the profit goes.', nature: 'screenshot', width: 960, height: 540 },
+      { src: img('kombi-empire/04-cockpit.webp'), alt: 'Kombi Empire cockpit view from the right-hand driving seat, looking along a Harare street.', caption: 'Right-hand-drive cockpit.', nature: 'screenshot', width: 960, height: 540 },
+      { src: img('kombi-empire/05-interchange.webp'), alt: 'Kombi Empire seen from the air: the Mbudzi interchange with flyovers crossing above the lower roads.', caption: 'The Mbudzi interchange, rebuilt with its flyovers.', nature: 'screenshot', width: 1366, height: 820 },
+    ],
+    related: ['stacked', 'crazy-eights', 'server-operations'],
+    experiment: { playable: 'playable', tagline: 'Start with one kombi. Mind the potholes.' },
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    slug: 'cmd-security-checkout',
+    item: 24,
+    name: 'CMD Security Checkout',
+    kind: 'commercial',
+    mechanisms: ['A', 'B', 'D'],
+    status: 'built',
+    statusEvidence: 'inspected',
+    summary: 'The last check before the shop door. Scan the receipt, confirm each item as it leaves, and keep a record of who confirmed what.',
+    accent: 'cobalt',
+    role: { body: 'Architecture, development, testing, installers and handover documents, built for a retail client.' },
+    problem: {
+      body: 'A till knows what was paid for. It does not know what is walking out of the door. CMD Security Checkout gives the person at the exit the sale itself: scan the receipt, see the items, confirm them one by one, and release the customer only when the two agree.',
+    },
+    constraints: {
+      facts: [
+        f('The shop keeps its existing point-of-sale system, which may be read but never written to.'),
+        f('Security staff work on a touchscreen with a queue in front of them, so the main action has to be one large tap.'),
+        f('It runs on the shop’s own network, with no internet connection required.'),
+      ],
+    },
+    architecture: {
+      body: 'Three parts. A read-only bridge fetches completed sales from the point of sale. An API owns the checks, the staff accounts and the audit record. A Windows desktop client at the exit shows the work and holds no business rules of its own.',
+      facts: [
+        f('The bridge supports both SQLite and SQL Server editions of the point-of-sale database behind one interface.'),
+        f('Product photographs can be attached to catalogue items, so staff can compare the picture with what is in the bag.'),
+        f('The client has light and dark themes and works with a USB barcode scanner.'),
+      ],
+    },
+    decisions: {
+      facts: [
+        f('Corrections are added to the record. Nothing already confirmed is edited or deleted.'),
+        f('A receipt that has already been checked out is recognised when it is presented again.'),
+        f('A retried network request cannot count the same item twice.'),
+      ],
+    },
+    challenges: {
+      body: 'The first job was understanding a database nobody had documented. One early finding: products with two barcodes were counted twice by the obvious query, which would have asked customers for goods they never bought. The fix was made before the first screen was drawn.',
+    },
+    results: {
+      facts: [
+        f('December 2026 test record: 162 automated tests passed, plus 52 of 52 checks in runs that drive the real desktop application against a real API.'),
+        f('Packaged as an offline Windows installer. Results from use in the shop are not claimed here.'),
+      ],
+    },
+    stack: [
+      { name: 'C#, .NET 10', evidence: 'inspected' },
+      { name: 'ASP.NET Core', evidence: 'inspected' },
+      { name: 'Windows Forms', evidence: 'inspected' },
+      { name: 'Entity Framework Core, SQLite', evidence: 'inspected' },
+      { name: 'SQL Server (read-only integration)', evidence: 'inspected' },
+      { name: 'MSTest, Inno Setup', evidence: 'inspected' },
+    ],
+    links: [],
+    plates: [
+      { src: img('cmd-security/01-verification.webp'), alt: 'CMD Security Checkout verification screen: a list of purchased items, one marked done and the others waiting for a tap.', caption: 'Confirming items against the sale. Demonstration data.', nature: 'screenshot', width: 1266, height: 617 },
+      { src: img('cmd-security/02-authorised.webp'), alt: 'CMD Security Checkout completion screen: a green exit authorised banner above the item list and confirmation log.', caption: 'All items confirmed, with the log beside them.', nature: 'screenshot', width: 1266, height: 617 },
+      { src: img('cmd-security/03-duplicate.webp'), alt: 'CMD Security Checkout receipt screen with a red message saying the receipt has already been checked.', caption: 'The same receipt, presented a second time.', nature: 'screenshot', width: 912, height: 463 },
+    ],
+    related: ['fiscalstack-integrations', 'butchery-pos', 'clubstack'],
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    slug: 'butchery-pos',
+    item: 25,
+    name: 'Bar and Butchery POS',
+    parent: 'fiscalstack',
+    kind: 'commercial',
+    mechanisms: ['A', 'B', 'D'],
+    status: 'built',
+    statusEvidence: 'inspected',
+    summary: 'One till for meat sold by the gram and whisky sold by the tot. Built on ClubStack for a venue that does both.',
+    accent: 'signal',
+    role: { body: 'Product and engineering under FiscalStack Solutions, configured for a client.' },
+    problem: {
+      body: 'A butchery sells by weight and a bar sells by the glass, the bottle and the table. Put both under one roof and an ordinary till gets the stock wrong twice. This system treats weight, portions and open tables as normal, not as exceptions.',
+    },
+    constraints: {
+      facts: [
+        f('Labels from the butchery scale carry the weight inside the barcode, so the till has to decode it.'),
+        f('An opened bottle is still stock, measured in millilitres.'),
+      ],
+    },
+    architecture: {
+      facts: [
+        f('An ASP.NET Core API on .NET 10 with PostgreSQL, and a React and TypeScript till.'),
+        f('Bar tables with open orders, transfers and merges, settled through the same checkout as counter sales.'),
+        f('Cocktail recipes deduct each ingredient. Member cards apply member prices, including on weighed cuts.'),
+      ],
+    },
+    decisions: {
+      body: 'It reuses the ClubStack domain and database layers instead of starting a new product. The client-specific work stays in its own project beside them.',
+    },
+    challenges: {
+      body: 'Two tills can sell from the same bottle at the same moment. Stock is reserved while a sale is in progress, so that neither can sell what the other has already poured.',
+    },
+    results: { facts: [f('The project documentation lists 36 automated tests, including end-to-end acceptance scenarios and concurrency checks. No customer figures are claimed.')] },
+    stack: [
+      { name: 'ASP.NET Core, .NET 10', evidence: 'inspected' },
+      { name: 'PostgreSQL, Entity Framework Core', evidence: 'inspected' },
+      { name: 'React 19, TypeScript, Vite', evidence: 'inspected' },
+      { name: 'Playwright', evidence: 'inspected' },
+    ],
+    links: [{ label: 'fiscalstack.co.zw', href: places.fiscalstackZw, kind: 'company' }],
+    plates: [
+      { src: img('butchery-pos/01-weighed.webp'), alt: 'Butchery screen decoding a scale barcode into a T-bone steak weighing 1.250 kilograms and its price, above a stock list.', caption: 'A scale label, decoded into a cut, a weight and a price. Test data.', nature: 'screenshot', width: 1440, height: 765 },
+      { src: img('butchery-pos/02-table.webp'), alt: 'Bar table order screen with products on the left and the open tab for table B1 on the right.', caption: 'An open table, waiting to be settled. Test data.', nature: 'screenshot', width: 1440, height: 774 },
+    ],
+    related: ['clubstack', 'fiscalstack-restaurant', 'cmd-security-checkout'],
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    slug: 'fiscalstack-online-store',
+    item: 26,
+    name: 'FiscalStack Online Store',
+    parent: 'fiscalstack',
+    kind: 'commercial',
+    mechanisms: ['A', 'B'],
+    status: 'in-development',
+    statusEvidence: 'inspected',
+    summary: 'Online shops for Zimbabwean sellers, including the ones who buy the goods only after you have ordered them.',
+    accent: 'ink',
+    role: { body: 'Product and engineering under FiscalStack Solutions.' },
+    problem: {
+      body: 'Most shop software assumes the goods are on a shelf. A large part of local trade is done by runners, who take the order first and source the item afterwards. The platform supports both, and pre-orders as well.',
+    },
+    constraints: {
+      facts: [
+        f('Each merchant’s catalogue, orders and payments must stay separate from every other merchant’s.'),
+        f('Payment has to go through Paynow, the local gateway. Fiscalisation is optional for each store.'),
+      ],
+    },
+    architecture: {
+      facts: [
+        f('A multi-tenant Node.js and Express service, with a public storefront, a merchant dashboard and a platform administration area.'),
+        f('Three availability models: in stock, source on demand with a quotation step, and pre-order.'),
+        f('Product variants, and catalogue import from a spreadsheet with a preview.'),
+      ],
+    },
+    decisions: {
+      body: 'Orders move through a defined set of states, and unpaid orders are stopped before they can reach the fiscal step.',
+    },
+    challenges: {
+      body: 'A payment message can be forged, repeated or lost. The service checks its signature and amount, then confirms the status with the gateway.',
+    },
+    results: { facts: [f('A working foundation with 23 automated tests listed in its documentation. It is not presented as a launched service.')] },
+    stack: [
+      { name: 'Node.js, Express, TypeScript', evidence: 'inspected' },
+      { name: 'SQLite', evidence: 'inspected' },
+      { name: 'Paynow', evidence: 'inspected' },
+      { name: 'Vitest', evidence: 'inspected' },
+    ],
+    links: [{ label: 'fiscalstack.co.zw', href: places.fiscalstackZw, kind: 'company' }],
+    plates: [
+      { src: img('fiscalstack/store/01-storefront.webp'), alt: 'Demonstration grocery storefront with a search box, availability filters and product cards.', caption: 'A demonstration shop selling from stock.', nature: 'screenshot', width: 1280, height: 800 },
+      { src: img('fiscalstack/store/02-runner.webp'), alt: 'Demonstration runner storefront with products marked source on demand, pre-order and in stock.', caption: 'A demonstration runner, selling what is not here yet.', nature: 'screenshot', width: 1280, height: 800 },
+    ],
+    related: ['paynow-storefronts', 'fiscalstack-web', 'fiscalstack-engine'],
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    slug: 'paynow-storefronts',
+    item: 27,
+    name: 'Twin Storefronts',
+    kind: 'commercial',
+    mechanisms: ['A', 'B', 'D'],
+    status: 'in-development',
+    statusEvidence: 'inspected',
+    summary: 'Two hardware shops for one owner, deliberately unlike each other, with the same careful payment rules underneath.',
+    accent: 'chartreuse',
+    role: { body: 'Design, development and payment integration for a client.' },
+    problem: {
+      body: 'One owner, two shops, each with its own look and its own customers. The difficult part is invisible: taking a payment by mobile money or card, and being certain about what happened to it.',
+    },
+    constraints: {
+      facts: [
+        f('Customers can pay by EcoCash, OneMoney, Visa or Mastercard.'),
+        f('Coming back from the payment page is never accepted as proof of payment.'),
+      ],
+    },
+    architecture: {
+      body: 'One shop is server-rendered, page by page. The other is a single-screen application over an API. Each has its own database and administration, and both carry the same order, stock and payment rules.',
+    },
+    decisions: {
+      facts: [
+        f('Each payment result is checked by several independent routes, so a closed browser does not lose an order.'),
+        f('Repeated messages mark an order paid once and reduce stock once.'),
+        f('A payment that does not match the order is held for staff to examine.'),
+      ],
+    },
+    challenges: {
+      body: 'Payment gateways time out. When that happens the shop does not guess: it looks the payment up, because the customer may already have been charged.',
+    },
+    results: { body: 'In development against simulated and test payments. Neither shop is presented here as open for business.' },
+    stack: [
+      { name: 'Node.js', evidence: 'inspected' },
+      { name: 'SQLite', evidence: 'inspected' },
+      { name: 'Paynow, Pesepay', evidence: 'inspected' },
+    ],
+    links: [],
+    plates: [],
+    related: ['fiscalstack-online-store', 'tee-and-co'],
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
+    slug: 'server-operations',
+    item: 28,
+    name: 'Server Operations',
+    kind: 'engineering',
+    mechanisms: ['B', 'D'],
+    status: 'operating',
+    statusEvidence: 'stated',
+    summary: 'The part nobody photographs. He runs the Linux server behind this site and its games: releases, databases, certificates, backups and the logs.',
+    accent: 'ink',
+    role: { body: 'He administers the server himself: setup, releases, databases, monitoring and repairs.' },
+    problem: {
+      body: 'Software that only runs on the developer’s laptop is a rumour. Putting it online means a web server, a database, certificates, backups, and somebody who notices when one of them stops. For these projects that somebody is the subject.',
+    },
+    constraints: {
+      facts: [
+        f('Several applications share one machine, so a release of one must leave the others alone.'),
+        f('A failed release has to be reversible.'),
+      ],
+    },
+    architecture: {
+      facts: [
+        v('This site, STACKED, Reaction Speed Roulette, Crazy Eights and Kombi Empire are all served over HTTPS from timire.co.zw.'),
+        f('Nginx sits in front, serving static sites and passing requests to Node.js services.'),
+        f('Services run under systemd with restricted accounts, and start again if they fail.'),
+        f('Applications have their own PostgreSQL databases and roles.'),
+      ],
+    },
+    decisions: {
+      facts: [
+        f('Releases go into versioned folders, and the live pointer moves only when the new one is ready.'),
+        f('Configuration is backed up before it is changed, and tested before it is loaded.'),
+        f('Database backups are scheduled, and the restore procedure is written down as well.'),
+      ],
+    },
+    challenges: {
+      body: 'Most of the work is preventing one change from becoming two problems: checking health after a release, reading logs before restarting anything, and keeping a way back.',
+    },
+    results: { body: 'The evidence is the address bar. The games on this site are running on it.' },
+    stack: [
+      { name: 'Linux (Ubuntu)', evidence: 'inspected' },
+      { name: 'Nginx, HTTPS certificates', evidence: 'inspected' },
+      { name: 'systemd, PM2, cron', evidence: 'inspected' },
+      { name: 'PostgreSQL administration', evidence: 'inspected' },
+      { name: 'SSH, Bash, PowerShell', evidence: 'inspected' },
+    ],
+    links: [{ label: 'timire.co.zw', href: places.portfolio, kind: 'other' }],
+    plates: [],
+    related: ['kombi-empire', 'crazy-eights', 'fiscalstack-web'],
+  },
 ]
 
 /** Every record, including sheets held back from publication. */
-export const allProjects = allProjectRecords
+export let allProjects = allProjectRecords
 
 /** What the published site shows. A sheet is held back with `hidden: true`. */
-export const projects: Project[] = allProjectRecords.filter((p) => !p.hidden)
+export let projects: Project[] = allProjectRecords.filter((p) => !p.hidden)
+
+export function replaceProjectContent(content: Project[]) {
+  allProjects = content
+  projects = content.filter((project) => !project.hidden)
+}
 
 export function projectBySlug(slug: string) {
   return projects.find((p) => p.slug === slug)

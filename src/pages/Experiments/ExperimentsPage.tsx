@@ -19,9 +19,12 @@ const PLAY_LABEL: Record<NonNullable<Project['experiment']>['playable'], string>
  */
 export default function ExperimentsPage() {
   usePageTitle('Experiments', {
-    description: 'Play STACKED, Reaction Speed Roulette and TypeRace, browser games from Tawanda Timire, and inspect the Timire Machine.',
+    description: 'Play Kombi Empire, STACKED, Reaction Speed Roulette and TypeRace, browser games from Tawanda Timire, and inspect the Timire Machine.',
   })
-  const games = projects.filter((p) => p.experiment)
+  // Kombi Empire is the newest and largest, so it goes at the front of the shelf.
+  const games = projects
+    .filter((p) => p.experiment)
+    .sort((a, b) => Number(b.slug === 'kombi-empire') - Number(a.slug === 'kombi-empire'))
 
   return (
     <div className={styles.ground}>
@@ -64,7 +67,7 @@ export default function ExperimentsPage() {
                   <span className={styles.label}>
                     <span className={styles.stripes} aria-hidden="true" />
                     {g.plates[0]?.src && (
-                      <img src={g.plates[0].src} alt="" width={240} height={150} loading="lazy" className={styles.cover} />
+                      <img src={g.plates[0].src} alt="" width={240} height={150} loading="lazy" className={g.plates[0].nature === 'illustration' ? styles.cover : `${styles.cover} ${styles.coverShot}`} />
                     )}
                     <h2 id={`cart-${g.slug}`} className={styles.cartName}>
                       {g.name}
@@ -119,7 +122,7 @@ export default function ExperimentsPage() {
         </ul>
 
         <p className={styles.footnote}>
-          Cartridge art drawn for this study, not taken from the games. The games themselves are one tap away.
+          Most labels show the game itself. TypeRace carries cover art drawn for this study. The games are one tap away.
         </p>
       </div>
     </div>

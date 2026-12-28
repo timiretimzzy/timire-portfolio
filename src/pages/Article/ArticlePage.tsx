@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { EditorialGlyph } from '../../components/ProjectArtwork/ProjectArtwork'
 import { marked } from 'marked'
+import DOMPurify from 'dompurify'
 import { articleBySlug, kindLabels } from '../../data/articles'
 import { projectBySlug } from '../../data/projects'
 import { usePageTitle } from '../../hooks/usePageTitle'
@@ -11,8 +12,8 @@ import styles from './ArticlePage.module.css'
 
 /**
  * A single piece of writing. Article bodies are Markdown files that ship
- * with the site (src/content/articles); they are authored content, not user
- * input, so rendering them as HTML is safe.
+ * with the site or the owner CMS. Sanitize generated HTML before inserting it
+ * because CMS-authored Markdown is editable at runtime.
  */
 export default function ArticlePage() {
   const { slug = '' } = useParams()
@@ -22,7 +23,10 @@ export default function ArticlePage() {
     noIndex: !article,
     type: article && !article.external ? 'article' : 'website',
   })
-  const html = useMemo(() => (article ? (marked.parse(article.body, { async: false }) as string) : ''), [article])
+  const html = useMemo(
+    () => (article ? DOMPurify.sanitize(marked.parse(article.body, { async: false }) as string) : ''),
+    [article],
+  )
 
   if (!article) return <NotFoundPage />
   if (article.external) {

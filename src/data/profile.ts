@@ -1,11 +1,42 @@
-import type { Mechanism } from './types'
+import type { Evidence, Mechanism } from './types'
 import { places } from './places'
+
+export interface ProfileData {
+  name: string
+  givenName: string
+  familyName: string
+  location: string
+  roles: string[]
+  primaryStack: string
+  alsoDoes: string[]
+  portrait?: string
+  voiceLine: string
+  contact: Record<string, string>
+  companySites: { label: string; href: string; note: string }[]
+  interests: string[]
+}
+
+export interface ExperienceRecord {
+  org: string
+  role: string
+  period?: string
+  place?: string
+  notes: string
+  evidence: Evidence
+}
+
+export interface EducationRecord {
+  institution: string
+  award: string
+  period: string
+  note: string
+}
 
 /**
  * Identity and contact details. Every value here was supplied by Tawanda.
  * Leave a field `undefined` rather than guessing; components hide empty ones.
  */
-export const profile = {
+export let profile: ProfileData = {
   name: 'Tawanda Timire',
   givenName: 'Tawanda',
   familyName: 'Timire',
@@ -16,7 +47,7 @@ export const profile = {
     'Founder and Managing Director, FiscalStack Solutions',
   ],
   primaryStack: 'C# / .NET and API development',
-  alsoDoes: ['Data science', 'QA and software testing', 'System architecture', 'Product', 'Running a business'],
+  alsoDoes: ['Server administration', 'Data science', 'QA and software testing', 'System architecture', 'Product', 'Running a business'],
   /**
    * Path under public/images/ for your photograph, e.g. 'profile/portrait.jpg'.
    * Leave undefined until a real photograph is supplied.
@@ -48,19 +79,19 @@ export const profile = {
     'African history',
     'Creative writing and humour',
   ],
-} as const
+}
 
 /**
  * Career log. Source: the portfolio context dossier supplied by Tawanda.
  * `evidence: 'stated'` until checked against a CV or records.
  */
-export const experience = [
+export let experience: ExperienceRecord[] = [
   {
     org: 'FiscalStack Solutions',
     role: 'Founder and Managing Director; software developer',
     period: undefined as string | undefined,
     place: 'Harare',
-    notes: 'Product direction, architecture and implementation of Windows and web business software, fiscalisation-related integration, client onboarding, support, and running the company.',
+    notes: 'Runs the company and writes much of the software. Product direction, architecture and development across Windows, web and mobile; fiscalisation and payment integration; servers and releases; client onboarding, training and support.',
     evidence: 'stated' as const,
   },
   {
@@ -89,7 +120,7 @@ export const experience = [
   },
 ]
 
-export const education = [
+export let education: EducationRecord[] = [
   {
     institution: 'University of Zimbabwe',
     award: 'BSc Honours, Data Science and Systems',
@@ -108,7 +139,7 @@ export const education = [
  * The six mechanisms of the machine, in index-ring order.
  * The ring is divided into six 60-degree sectors in this order, clockwise.
  */
-export const mechanisms: Mechanism[] = [
+export let mechanisms: Mechanism[] = [
   {
     id: 'A',
     shortLabel: 'Commerce',
@@ -152,6 +183,106 @@ export const mechanisms: Mechanism[] = [
     summary: 'Quizmastering, adjudication, educational events and Rumblings of a Fool.',
   },
 ]
+
+export interface SkillGroup {
+  name: string
+  items: string[]
+  /** Slugs of the sheets where the skill can be seen in use. */
+  seenIn: string[]
+}
+
+/**
+ * The skills register on the About sheet. List only what a project sheet, the
+ * career log or the degree can back up.
+ */
+export const skills: SkillGroup[] = [
+  {
+    name: 'Desktop software',
+    items: ['C#', '.NET 10 and .NET Framework 4.8', 'WPF', 'Windows Forms', 'Electron', 'WebView2', 'Inno Setup installers'],
+    seenIn: ['fiscalstack-retail', 'cmd-security-checkout', 'clubstack'],
+  },
+  {
+    name: 'Web and mobile',
+    items: ['TypeScript and JavaScript', 'React', 'Preact', 'Vite', 'Tailwind CSS', 'Progressive web apps', 'Expo and React Native'],
+    seenIn: ['fiscalstack-web', 'fiscalstack-fieldpos', 'zivvvo'],
+  },
+  {
+    name: 'APIs and back ends',
+    items: ['ASP.NET Core', 'Node.js and Express', 'REST API design', 'Sign-in, roles and permissions', 'Multi-tenant systems', 'Offline queues and safe retries'],
+    seenIn: ['clubstack', 'fiscalstack-web', 'fiscalstack-online-store'],
+  },
+  {
+    name: 'Databases',
+    items: ['PostgreSQL', 'SQL Server', 'SQLite', 'Entity Framework Core', 'Drizzle ORM', 'Supabase', 'Schema design and migrations'],
+    seenIn: ['clubstack', 'cmd-security-checkout', 'kombi-empire'],
+  },
+  {
+    name: 'Servers and releases',
+    items: ['Linux (Ubuntu)', 'Nginx', 'HTTPS certificates', 'systemd and PM2', 'Scheduled backups and restores', 'Versioned releases and rollback', 'Logs and health checks', 'Git', 'Bash and PowerShell'],
+    seenIn: ['server-operations', 'kombi-empire'],
+  },
+  {
+    name: 'Fiscalisation and payments',
+    items: ['ZIMRA FDMS', 'RSL e-invoicing, Lesotho', 'Digital signing and certificates', 'Paynow', 'EcoCash and OneMoney', 'Pesepay'],
+    seenIn: ['fiscalstack-engine', 'fiscalstack-lesotho', 'paynow-storefronts'],
+  },
+  {
+    name: 'Shop-floor hardware',
+    items: ['Receipt printers', 'Barcode scanners', 'Cash drawers', 'Card readers', 'Butchery scale labels', 'Multi-till networks'],
+    seenIn: ['fiscalstack-retail', 'butchery-pos', 'cmd-security-checkout'],
+  },
+  {
+    name: 'Testing',
+    items: ['xUnit and MSTest', 'Vitest', 'Playwright', 'Integration tests on real databases', 'Acceptance testing', 'Accessibility checks'],
+    seenIn: ['cmd-security-checkout', 'clubstack', 'kombi-empire'],
+  },
+  {
+    name: 'Data science',
+    items: ['Python', 'pandas and NumPy', 'scikit-learn', 'XGBoost and LightGBM', 'Feature engineering', 'Power BI and DAX', 'Excel and VBA'],
+    seenIn: ['cricket-odi-prediction'],
+  },
+  {
+    name: 'Games and 3D',
+    items: ['Three.js and WebGL', 'Blender to glTF', 'Simulation design', 'OpenStreetMap data', 'Leaderboards and online tables'],
+    seenIn: ['kombi-empire', 'crazy-eights', 'stacked'],
+  },
+  {
+    name: 'Business',
+    items: ['Requirements and workflow analysis', 'Pricing and proposals', 'Client onboarding and training', 'Support', 'Running a software company'],
+    seenIn: ['fiscalstack', 'brain-bunchy'],
+  },
+  {
+    name: 'Writing and speaking',
+    items: ['Technical documentation', 'Essays and humour', 'Quizmastering', 'Debate adjudication', 'Event hosting'],
+    seenIn: ['brain-bunchy', 'chaos-cup'],
+  },
+]
+
+/** What pays the bills and what does not, on the About sheet. */
+export const occupations: { title: string; note: string; projects: string[] }[] = [
+  {
+    title: 'By day',
+    note: 'He runs FiscalStack Solutions: tills, fiscalisation, accounting and the systems around them, for businesses in Zimbabwe and Lesotho. He also builds to order for clients, and looks after the servers.',
+    projects: ['fiscalstack', 'fiscalstack-web', 'fiscalstack-retail', 'cmd-security-checkout', 'butchery-pos', 'clubstack', 'server-operations'],
+  },
+  {
+    title: 'After hours',
+    note: 'Games, study tools, school quizzes, an adult field day and a blog. Nobody asked for most of these. Some have turned into products anyway.',
+    projects: ['kombi-empire', 'zivvvo', 'crazy-eights', 'stacked', 'the-interrogation', 'chaos-cup', 'brain-bunchy'],
+  },
+]
+
+export function replaceProfileContent(content: {
+  profile: ProfileData
+  experience: ExperienceRecord[]
+  education: EducationRecord[]
+  mechanisms: Mechanism[]
+}) {
+  profile = content.profile
+  experience = content.experience
+  education = content.education
+  mechanisms = content.mechanisms
+}
 
 export function mechanismById(id: string) {
   return mechanisms.find((m) => m.id === id)

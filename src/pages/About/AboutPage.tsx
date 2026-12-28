@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { EvidenceMark } from '../../components/Evidence/EvidenceMark'
 import { Plate } from '../../components/Plate/Plate'
-import { education, experience, mechanisms, profile } from '../../data/profile'
-import { projectsForMechanism } from '../../data/projects'
+import { education, experience, mechanisms, occupations, profile, skills } from '../../data/profile'
+import { projectBySlug, projectsForMechanism } from '../../data/projects'
 import type { Evidence, MechanismId } from '../../data/types'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { img } from '../../lib/asset'
@@ -20,6 +20,7 @@ const capabilities: Record<MechanismId, string[]> = {
     'TypeScript and JavaScript: React, Preact, Vite, Expo / React Native and Electron',
     'REST APIs, SQLite, SQL Server and PostgreSQL; data models, integrations and offline-aware workflows',
     'Node.js and Express, with Drizzle ORM',
+    'Linux servers: Nginx, systemd, PostgreSQL, certificates, backups and releases',
   ],
   C: [
     'Python: pandas, NumPy, scikit-learn, XGBoost, LightGBM, statsmodels',
@@ -28,11 +29,14 @@ const capabilities: Record<MechanismId, string[]> = {
   ],
   D: [
     'Functional, regression, integration, exploratory, smoke, API and acceptance testing',
-    'Automated suites in xUnit and Playwright, including integration tests against real databases',
+    'Automated suites in xUnit, MSTest, Vitest and Playwright, including integration tests against real databases',
     'Reproducing and investigating defects; validating data and workflows',
     'Release checks, defect triage and evidence-led test reporting',
   ],
-  E: ['Browser games, a deterministic mystery and card-game prototypes; some builds are still marked as experiments'],
+  E: [
+    'Browser games in 2D and 3D, from a one-button stacker to a transport business in Harare',
+    'A deterministic mystery and a card table; some builds are still marked as experiments',
+  ],
   F: ['Quizmaster, adjudicator and trainer', 'Educational events, debate and drama programmes', 'Rumblings of a Fool, his blog'],
 }
 
@@ -103,9 +107,9 @@ const notes: Note[] = [
   {
     text: (
       <>
-        Not every entry is a commercial release. The catalogue also contains a static company website, an
-        investigative game prototype, a card-game experiment and a support-platform scaffold. Their labels say which
-        is which.
+        He also keeps the lights on. The <Link to="/projects/server-operations">server</Link> behind this site and its
+        games is his to run, including <Link to="/projects/kombi-empire">Kombi Empire</Link>, a 3D transport game set on
+        the roads of Harare.
       </>
     ),
     evidence: 'inspected',
@@ -172,7 +176,7 @@ export default function AboutPage() {
               <dt>Collected</dt>
               <dd>{profile.location}</dd>
               <dt>Habitat</dt>
-              <dd>C# / .NET, APIs, Windows business systems, tax authorities</dd>
+              <dd>C# / .NET, APIs, Windows business systems, Linux servers, tax authorities</dd>
               <dt>Also found in</dt>
               <dd>Data science, QA, product, small-business operations, school quiz halls, field days</dd>
               <dt>Behaviour</dt>
@@ -186,6 +190,66 @@ export default function AboutPage() {
             </dl>
           </div>
         </div>
+      </section>
+
+      {/* ---------- Professional work and side projects ---------- */}
+      <section className="section" aria-labelledby="occ-h">
+        <div className={styles.secHead}>
+          <h2 id="occ-h" className="h2">
+            Two shifts
+          </h2>
+          <p className="muted">What he does professionally, and what he does when that is finished.</p>
+        </div>
+        <div className={styles.shifts}>
+          {occupations.map((o) => (
+            <div key={o.title} className={styles.shift}>
+              <h3 className="h3">{o.title}</h3>
+              <p>{o.note}</p>
+              <ul className={styles.shiftList}>
+                {o.projects.map(projectBySlug).filter((p) => p !== undefined).map((p) => (
+                  <li key={p.slug}>
+                    <Link to={`/projects/${p.slug}`}>
+                      <span className="mono">No. {String(p.item).padStart(2, '0')}</span> {p.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Skills register ---------- */}
+      <section className="section" aria-labelledby="skills-h">
+        <div className={styles.secHead}>
+          <h2 id="skills-h" className="h2">
+            Skills register
+          </h2>
+          <p className="muted">Tools and trades, each with the sheets where it can be seen at work.</p>
+        </div>
+        <dl className={styles.register}>
+          {skills.map((g) => (
+            <div key={g.name} className={styles.registerRow}>
+              <dt>{g.name}</dt>
+              <dd>
+                <ul className={styles.skillList}>
+                  {g.items.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+                <p className={styles.used}>
+                  <span className="mono">Seen in:</span>{' '}
+                  {g.seenIn.map(projectBySlug).filter((p) => p !== undefined).map((p, i) => (
+                    <span key={p.slug}>
+                      {i > 0 && ', '}
+                      <Link to={`/projects/${p.slug}`}>{p.name}</Link>
+                    </span>
+                  ))}
+                </p>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* ---------- Mechanisms in detail ---------- */}

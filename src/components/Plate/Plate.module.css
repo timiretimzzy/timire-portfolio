@@ -73,3 +73,8 @@
   font-style: italic;
   color: var(--ink);
 }
+
+.zoom {
+  display: block;
+  cursor: zoom-in;
+}

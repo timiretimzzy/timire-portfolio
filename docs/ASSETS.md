@@ -17,6 +17,12 @@ labelled as illustrations; nothing generated is ever presented as a screenshot.
 | `illustrations/clubstack-card.png` | Blank member card | Same script. |
 | `illustrations/stacked-cover.png` | Cartridge cover art for STACKED | Same script. Not taken from the game. |
 | `illustrations/roulette-cover.png` | Cartridge cover art for Speed Roulette | Same script. Not taken from the game. |
+| `kombi-empire/*.webp` | Kombi Empire in play | Captures from the project's own media and test runs. |
+| `cmd-security/*.webp`, `butchery-pos/*.webp` | Client systems | Captures from the projects' test runs on demonstration data. Client name and terminal header cropped out. |
+| `fiscalstack/web/*.webp`, `fiscalstack/fieldpos/*.webp` | FiscalStack Web and FieldPOS | The demonstration screens already published on fiscalstack.co.zw. |
+| `fiscalstack/store/*.webp` | FiscalStack Online Store | Captured from a local copy with its seeded demonstration shops. |
+| `fiscalstack/brand`, `fiscalstack/lesotho`, `zivvvo`, `edustack`, `chaos-cup`, `tee-and-co` | Public pages | Captured from the live sites, signed out, 28 December 2026. |
+| `games/*/*.webp`, `interrogation/*.webp` | Games | Captured from the live builds, 28 December 2026. |
 | `profile/tawanda-timire.jpg` | Portrait of Tawanda Timire | Supplied by Tawanda for this site. |
 | `/favicon.svg` | Index-ring favicon | Drawn for this site. |
 | Fonts | Archivo, Newsreader, IBM Plex Mono | SIL Open Font License 1.1, bundled via Fontsource; served with the site. |
@@ -39,18 +45,10 @@ Keep the long edge between 1600 and 2400 px.
 | FiscalStack Restaurant | Tables and open orders | `fiscalstack/restaurant/01-tables.png` | Screenshot | Recommended |
 | FiscalStack Restaurant | Bill and payment | `fiscalstack/restaurant/02-bill.png` | Screenshot | Later |
 | FiscalStack Integrations | Data-flow diagram, client names removed | `fiscalstack/integrations/01-flow.svg` | Diagram | Recommended |
-| FiscalStack Web | Business workflow screen with all real customer data removed | `fiscalstack/web/01-workflow.png` | Screenshot | Later |
-| FieldPOS | Mobile POS screen with all real customer data removed | `fiscalstack/fieldpos/01-mobile.png` | Screenshot | Later |
 | Zivvvo | Practice question on a phone | `zivvvo/01-question.png` (portrait) | Screenshot | Recommended |
 | Zivvvo | Mistake review | `zivvvo/02-review.png` | Screenshot | Later |
 | ClubStack | Member account or cashier screen | `clubstack/01-member.png` | Screenshot | Later |
-| EduStack | Any interface | `edustack/01.png` | Screenshot | Later |
-| Tee & Co. | Home or service page | `tee-and-co/01-home.png` | Screenshot | Later |
-| The Interrogation | Case selection without story spoilers | `interrogation/01-cases.png` | Screenshot | Later |
-| Crazy Eights Arcade | Gameplay screen with names and invite codes removed | `games/crazy-eights/01-game.png` | Screenshot | Later |
 | Chaos-Verify | Output or architecture | `chaos-verify/01.png` | Screenshot or diagram | Later |
-| STACKED | Gameplay capture (still or short WebM) | `games/stacked/01.png` | Capture | Recommended |
-| Speed Roulette | Gameplay capture | `games/speed-roulette/01.png` | Capture | Recommended |
 | Cricket research | A figure from the dissertation | `research/01-figure.png` | Diagram | Later |
 | Brain Bunchy | Event photograph, with permission | `brain-bunchy/01.jpg` | Photograph | Later |
 

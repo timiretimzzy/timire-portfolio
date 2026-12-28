@@ -37,6 +37,39 @@ must fall back to `index.html`:
 - Vercel: `vercel.json` is already included.
 - Anything else (GitHub Pages, a plain folder): use `npm run build:static`.
 
+## Owner CMS
+
+The private editor is served at `admin.timire.co.zw`. It uses a dedicated
+PostgreSQL database, a single owner account, server-side sessions, and a
+separate media directory. There is no public signup or third-party identity
+provider. The first owner is enrolled with a one-use token generated on the
+server after the CMS service has initialized its database tables:
+
+```bash
+npm run cms:setup-token
+```
+
+The command prints a random token valid for 30 minutes. Enter it on the admin
+setup page with the owner username and a password of at least 14 characters.
+The token is stored only as a hash and is consumed during successful setup.
+The service reads `CMS_DATABASE_URL`, `CMS_PORT` (defaults to `4310`) and
+`CMS_MEDIA_DIR` (defaults to `/var/lib/timire-cms/media`) from its process
+environment; production credentials belong in a root-readable server
+environment file, never in the repository.
+
+The reverse proxy must expose `/api/admin/` on the admin host, forward
+`/api/cms/public-content` on `timire.co.zw` to the same loopback CMS service,
+and serve `/cms-media/` from the external media directory. The admin hostname
+needs DNS and HTTPS before the login page is available. The public site keeps
+its bundled content as a fallback if the CMS is temporarily unavailable.
+
+The control room edits Profile, Work history, Education, Site index, Projects
+and Articles as JSON sections. **Save draft** keeps changes private; **Publish**
+copies the validated draft into the public edition. Markdown is sanitized
+before display. JPEG, PNG and WebP uploads are limited to 5 MB and stored
+outside the static site bundle; use the returned `/cms-media/...` path in a
+profile portrait or project plate.
+
 ## Where things are
 
 ```
@@ -53,6 +86,8 @@ src/
     Evidence/     "as stated" / "verified" provenance marks
   pages/          one folder per sheet
   data/           profile.ts, projects.ts, articles.ts, types.ts   <- edit content here
+  pages/Admin/    single-owner editorial control room
+server/cms/       PostgreSQL-backed owner API, sessions and media validation
   content/articles/  Markdown articles with front matter
   styles/         tokens, typography, layout, textures, motion
 scripts/plates/   generator for the dithered illustrations

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 /** No horizontal overflow at any of the widths the brief names. */
 const WIDTHS = [320, 375, 430, 768, 1024, 1280, 1440, 1920, 2560]
-const PATHS = ['/', '/about', '/projects', '/projects/fiscalstack', '/projects/zivvvo', '/writing', '/writing/colophon', '/experiments', '/contact']
+const PATHS = ['/', '/about', '/projects', '/projects/fiscalstack', '/projects/zivvvo', '/projects/kombi-empire', '/projects/fiscalstack-fieldpos', '/writing', '/writing/colophon', '/experiments', '/contact']
 
 test.describe('layout', () => {
   test.skip(({ isMobile }) => isMobile, 'width sweep runs once, in the desktop project')

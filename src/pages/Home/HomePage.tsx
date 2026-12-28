@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import { sections } from '../../app/sections'
 import { Machine } from '../../components/Machine/Machine'
+import { Plate } from '../../components/Plate/Plate'
 import { PartsList } from '../../components/ProjectArchive/PartsList'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import { profile } from '../../data/profile'
-import { projects } from '../../data/projects'
+import { projectBySlug, projects } from '../../data/projects'
 import styles from './HomePage.module.css'
 
 const contents: Record<string, string> = {
@@ -15,11 +16,19 @@ const contents: Record<string, string> = {
   '/contact': 'Email, phone, WhatsApp, GitHub. No forms, no puzzles.',
 }
 
+/** Newest work first, shown as plates on the front sheet. */
+const LATEST = ['kombi-empire', 'cmd-security-checkout', 'fiscalstack-web']
+
 export function HomePage() {
   usePageTitle()
   // The front sheet shows the main assemblies; the archive has everything.
   const featured = projects.filter((p) =>
     [
+      'kombi-empire',
+      'cmd-security-checkout',
+      'butchery-pos',
+      'fiscalstack-online-store',
+      'server-operations',
       'fiscalstack',
       'fiscalstack-engine',
       'fiscalstack-retail',
@@ -67,7 +76,7 @@ export function HomePage() {
           <p className={styles.body}>
             His main trade is C# and .NET: fiscal engines, Windows tills, club and school systems, and the
             integrations that connect them to tax authorities and to other people&rsquo;s software. Around that sit data
-            science, testing, product work and the business of actually selling software. This archive follows the work
+            science, testing, the servers it all runs on, the odd game, and the business of actually selling software. This archive follows the work
             as found: from the first specification, through the live deployment, to the support issue after the launch.
           </p>
           <p className={styles.voice}>
@@ -102,6 +111,29 @@ export function HomePage() {
       {/* ---------- Fig. 1 ---------- */}
       <section className={styles.figure} aria-label="The machine">
         <Machine />
+      </section>
+
+      {/* ---------- Latest work ---------- */}
+      <section className="section" aria-labelledby="latest-h">
+        <div className={styles.partsHead}>
+          <h2 id="latest-h" className="h2">
+            Fresh off the bench
+          </h2>
+          <p className={styles.partsNote}>The latest work, photographed as found.</p>
+        </div>
+        <ul className={styles.latest}>
+          {LATEST.map(projectBySlug)
+            .filter((p) => p !== undefined)
+            .map((p) => (
+              <li key={p.slug}>
+                {p.plates[0] && <Plate plate={p.plates[0]} number={`${p.item}.1`} />}
+                <h3 className="h3">
+                  <Link to={`/projects/${p.slug}`}>{p.name}</Link>
+                </h3>
+                <p>{p.summary}</p>
+              </li>
+            ))}
+        </ul>
       </section>
 
       {/* ---------- Contents ---------- */}

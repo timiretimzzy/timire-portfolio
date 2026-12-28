@@ -58,14 +58,14 @@
 
 @media (min-width: 900px) {
   .bandGrid {
-    grid-template-columns: minmax(8rem, 2fr) minmax(0, 7fr) minmax(10rem, 3fr);
+    grid-template-columns: minmax(max-content, 2fr) minmax(0, 7fr) minmax(10rem, 3fr);
     align-items: end;
   }
 }
 
 @media (min-width: 900px) and (max-width: 1099px) {
   .bandGrid {
-    grid-template-columns: minmax(7rem, 2fr) minmax(0, 8fr);
+    grid-template-columns: minmax(max-content, 2fr) minmax(0, 8fr);
   }
 
   .bandGrid > :last-child {
@@ -436,4 +436,14 @@
 .enquiryText a {
   display: inline-block;
   padding-block: 0.3rem;
+}
+
+/* ================= Lead plate ================= */
+.lead {
+  padding: 1.75rem 0;
+  border-bottom: var(--rule-hair);
+}
+
+.leadTall {
+  max-width: 22rem;
 }

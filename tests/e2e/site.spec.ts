@@ -10,18 +10,27 @@ const ROUTES = [
   { path: '/projects/fiscalstack', title: /^FiscalStack Solutions/, h1: /FiscalStack Solutions/ },
   { path: '/projects/zivvvo', title: /^Zivvvo/, h1: /Zivvvo/ },
   { path: '/projects/clubstack', title: /^ClubStack/, h1: /ClubStack/ },
+  { path: '/projects/kombi-empire', title: /^Kombi Empire/, h1: /Kombi Empire/ },
+  { path: '/projects/fiscalstack-web', title: /^FiscalStack Web/, h1: /FiscalStack Web/ },
   { path: '/writing', title: /^Writing/, h1: /The Thinking Room/ },
   { path: '/writing/colophon', title: /^Colophon/, h1: /Colophon/ },
   { path: '/experiments', title: /^Experiments/, h1: /Experiments/ },
   { path: '/contact', title: /^Contact/, h1: /The Next Variable/ },
 ]
 
+/** The preview server has no content service, so the site falls back to its bundled content and says so. */
+const CMS = '/api/cms/public-content'
+const CMS_FALLBACK = 'Could not load the latest published portfolio content; showing the bundled edition.'
+
 function watchErrors(page: Page) {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(String(e)))
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+  page.on('console', (m) => {
+    if (m.type() !== 'error' || m.location().url.endsWith(CMS) || m.text().startsWith(CMS_FALLBACK)) return
+    errors.push(m.text())
+  })
   page.on('requestfailed', (r) => errors.push(`failed: ${r.url()}`))
-  page.on('response', (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`))
+  page.on('response', (r) => r.status() >= 400 && !r.url().endsWith(CMS) && errors.push(`${r.status()} ${r.url()}`))
   return errors
 }
 
@@ -55,7 +64,7 @@ test('every project sheet and article resolves', async ({ page }) => {
   await page.goto('/projects')
   await page.locator('table').waitFor()
   const projectLinks = await page.locator('table a[href^="/projects/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
-  expect(projectLinks.length).toBeGreaterThanOrEqual(22)
+  expect(projectLinks.length).toBeGreaterThanOrEqual(28)
   await page.goto('/writing')
   await page.getByRole('heading', { level: 1 }).waitFor()
   const articleLinks = await page.locator('a[href^="/writing/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))
@@ -117,15 +126,15 @@ test('clicking a sector of the ring selects it', async ({ page, isMobile }) => {
 
 test('filters on the parts list are in the URL', async ({ page }) => {
   await page.goto('/projects?kind=game')
-  await expect(page.getByRole('status')).toHaveText(/5 of 22 items/)
+  await expect(page.getByRole('status')).toHaveText(/6 of 28 items/)
   await page.getByRole('link', { name: 'Clear filters' }).click()
-  await expect(page.getByRole('status')).toHaveText(/22 of 22 items/)
+  await expect(page.getByRole('status')).toHaveText(/28 of 28 items/)
 })
 
 test('invalid filter values are ignored without a runtime error', async ({ page }) => {
   const errors = watchErrors(page)
   await page.goto('/projects?kind=unknown&m=unknown&status=unknown')
-  await expect(page.getByRole('status')).toHaveText(/22 of 22 items/)
+  await expect(page.getByRole('status')).toHaveText(/28 of 28 items/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/The Machinery/)
   expect(errors).toEqual([])
 })
@@ -193,6 +202,9 @@ test('published pages carry no editing labels or placeholders', async ({ page })
     '/projects/the-interrogation',
     '/projects/tee-and-co',
     '/projects/crazy-eights',
+    '/projects/kombi-empire',
+    '/projects/cmd-security-checkout',
+    '/projects/server-operations',
     '/experiments',
     '/writing',
     '/contact',

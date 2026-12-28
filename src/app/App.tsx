@@ -1,4 +1,4 @@
-import { lazy } from 'react'
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, HashRouter, MemoryRouter, Route, Routes } from 'react-router-dom'
 import { Shell } from './Shell'
 import { HomePage } from '../pages/Home/HomePage'
@@ -15,6 +15,7 @@ import NotFoundPage from '../pages/NotFound/NotFoundPage'
 // chunk arrives. Only the article reader (which carries the Markdown parser)
 // loads on demand.
 const ArticlePage = lazy(() => import('../pages/Article/ArticlePage'))
+const AdminPage = lazy(() => import('../pages/Admin/AdminPage'))
 
 export function AppRoutes() {
   return (
@@ -40,6 +41,16 @@ export function AppRoutes() {
  * previews where the page cannot own its URL.
  */
 export function App() {
+  const adminHost = window.location.hostname === 'admin.timire.co.zw'
+  const adminPath = window.location.pathname === '/admin' || window.location.pathname.startsWith('/admin/')
+  if (adminHost || adminPath) {
+    return (
+      <Suspense fallback={<div aria-busy="true" />}>
+        <AdminPage />
+      </Suspense>
+    )
+  }
+
   const mode = import.meta.env.VITE_ROUTER ?? (import.meta.env.MODE === 'static' ? 'hash' : undefined)
   if (mode === 'memory') {
     return (

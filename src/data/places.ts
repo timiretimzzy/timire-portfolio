@@ -12,6 +12,9 @@ export const places = {
   speedRoulette: 'https://timire.co.zw/speed-roulette',
   typeRace: 'https://reaction-speed-roulette.vercel.app/race.html',
   crazyEights: 'https://timire.co.zw/crazy-eights',
+  // Lower case: the capitalised address falls through to this site.
+  kombiEmpire: 'https://timire.co.zw/kombi-empire/',
+  portfolio: 'https://timire.co.zw/',
   interrogation: 'https://timiretimzzy.github.io/interrogation/',
   teeCo: 'https://www.teeandco.co.zw/',
   supporta: 'https://supporta.co.zw/',

@@ -99,10 +99,14 @@ const rumblings: Article[] = [
 export const rumblingsHome = BLOG
 export const rumblingsEarlierCount = 19
 
-export const articles: Article[] = [
+export let articles: Article[] = [
   ...Object.entries(files).map(([path, raw]) => toArticle(path, raw)),
   ...rumblings,
 ].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
+
+export function replaceArticleContent(content: Article[]) {
+  articles = content
+}
 
 export function articleBySlug(slug: string) {
   return articles.find((a) => a.slug === slug)

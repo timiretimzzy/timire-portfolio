@@ -55,6 +55,9 @@ export default function ProjectDetailPage() {
     ? SECTIONS.flatMap(([k]) => (project[k] as Project['role']).awaiting ?? [])
     : []
   const plates = import.meta.env.DEV ? project.plates : project.plates.filter((pl) => pl.src)
+  // The first screenshot leads the sheet; the rest stay together at the end.
+  const leadPlate = plates[0]?.nature === 'screenshot' ? plates[0] : undefined
+  const restPlates = leadPlate ? plates.slice(1) : plates
   const visibleSections = SECTIONS.filter(([key]) => {
     if (import.meta.env.DEV) return true
     if (hasContent(project[key] as Project['role'])) return true
@@ -114,6 +117,11 @@ export default function ProjectDetailPage() {
         <div className={styles.layout}>
           {/* ---------- Main column ---------- */}
           <div className={styles.main}>
+            {leadPlate && (
+              <div className={leadPlate.height! > leadPlate.width! ? `${styles.lead} ${styles.leadTall}` : styles.lead}>
+                <Plate plate={leadPlate} number={`${itemNo}.1`} lead />
+              </div>
+            )}
             {view === 'data' ? (
               <DataSheet project={project} />
             ) : import.meta.env.DEV && undrawn ? (
@@ -147,15 +155,15 @@ export default function ProjectDetailPage() {
               </>
             )}
 
-            {plates.length > 0 && (
+            {restPlates.length > 0 && (
               <section className={styles.plates} aria-labelledby="plates-h">
                 <h2 id="plates-h" className={styles.sectionHead}>
                   <span className={styles.sectionNum}>Pl.</span>
                   <span>Plates</span>
                 </h2>
                 <div className={styles.plateGrid}>
-                  {plates.map((pl, i) => (
-                    <Plate key={i} plate={pl} number={`${itemNo}.${i + 1}`} />
+                  {restPlates.map((pl, i) => (
+                    <Plate key={i} plate={pl} number={`${itemNo}.${i + (leadPlate ? 2 : 1)}`} />
                   ))}
                 </div>
               </section>

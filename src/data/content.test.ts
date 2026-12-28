@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { articles, parseFrontMatter } from './articles'
 import { places } from './places'
-import { experience, mechanisms, profile } from './profile'
+import { experience, mechanisms, occupations, profile, skills } from './profile'
 import { allProjects, projects } from './projects'
 
 const root = resolve(__dirname, '../..')
@@ -70,6 +70,9 @@ describe('project data', () => {
         'the-interrogation',
         'tee-and-co',
         'crazy-eights',
+        'kombi-empire',
+        'cmd-security-checkout',
+        'server-operations',
       ]),
     )
     expect(projects.find((p) => p.slug === 'supporta')?.status).toBe('prototype')
@@ -88,6 +91,19 @@ describe('project data', () => {
     expect(projectLinks).toContain(places.crazyEights)
     expect(places.stacked).toBe('https://timire.co.zw/stacked')
     expect(places.speedRoulette).toBe('https://timire.co.zw/speed-roulette')
+  })
+
+  it('backs every skill and occupation with a published sheet', () => {
+    const slugs = new Set(projects.map((p) => p.slug))
+    for (const s of [...skills.map((g) => g.seenIn), ...occupations.map((o) => o.projects)]) {
+      expect(s.length).toBeGreaterThan(0)
+      s.forEach((slug) => expect(slugs, slug).toContain(slug))
+    }
+  })
+
+  it('links Kombi Empire at the address the server answers, and keeps server details private', () => {
+    expect(places.kombiEmpire).toBe('https://timire.co.zw/kombi-empire/')
+    expect(JSON.stringify([projects, skills, occupations])).not.toMatch(/\b\d{1,3}(\.\d{1,3}){3}\b|\/etc\/|\/var\/|127\.0\.0\.1|root@/)
   })
 
   it('external writing points at the real blog', () => {

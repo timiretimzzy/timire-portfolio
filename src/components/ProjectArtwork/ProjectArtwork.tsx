@@ -199,6 +199,71 @@ function Drawing({ slug }: { slug: string }) {
           <path d="m171 98 18-4m-13 18 17-4m-7 19 17-4" />
         </g>
       )
+    case 'kombi-empire':
+      return (
+        <g className={styles.ink}>
+          <path d="M96 172V98c0-12 8-20 20-20h196c14 0 24 6 32 18l26 40c5 7 6 12 6 20v16h-22m-52 0H190m-52 0H96" />
+          <path d="M112 94h52v38h-52zM176 94h52v38h-52zM240 94h52v38h-52zM304 94h12c8 0 12 3 16 9l18 29h-46zM96 150h278" />
+          <path d="M138 78V62h132v16M160 62v16m44-16v16m44-16v16M60 206h360M92 220h40m52 0h40m52 0h40" />
+          <circle cx="164" cy="174" r="24" />
+          <circle cx="164" cy="174" r="8" />
+          <circle cx="328" cy="174" r="24" />
+          <circle cx="328" cy="174" r="8" />
+        </g>
+      )
+    case 'cmd-security-checkout':
+      return (
+        <g className={styles.ink}>
+          <path d="M92 48h108v152l-14-10-13 10-14-10-13 10-14-10-13 10-14-10-13 10zM110 72h50m-50 20h72m-72 18h72m-72 18h72" />
+          <path d="M112 150v22m8-22v22m10-22v22m6-22v22m10-22v22m8-22v22m10-22v22m8-22v22" />
+          <path d="M282 208V52h104v156M258 208h152M300 208V70h68v138M214 124h48m-14-14 14 14-14 14" />
+          <path d="m314 132 14 14 28-32" />
+          <circle cx="358" cy="164" r="4" />
+        </g>
+      )
+    case 'butchery-pos':
+      return (
+        <g className={styles.ink}>
+          <path d="M88 112c0-34 38-54 82-48 40 6 66 30 62 62-4 30-30 32-52 40-24 10-36 28-60 22-26-8-32-46-32-76Z" />
+          <path d="M108 114c0-22 28-36 60-32 28 4 46 20 44 42-2 20-22 22-42 30-20 8-28 20-42 16-16-6-20-34-20-56Z" />
+          <circle cx="146" cy="116" r="13" />
+          <path d="M288 58h84l-8 142h-68zM292 112h76M260 214h140M318 78v18m24-22v18M306 136h48m-46 22h44m-42 22h40" />
+        </g>
+      )
+    case 'fiscalstack-online-store':
+      return (
+        <g className={styles.ink}>
+          <path d="M100 106v98h280v-98M84 106l24-52h264l24 52zM156 54l-14 52m66-52-6 52m76-52 6 52m46-52 14 52" />
+          <path d="M84 106c0 20 58 20 58 0 0 20 60 20 60 0 0 20 82 20 82 0 0 20 54 20 54 0 0 20 58 20 58 0" />
+          <path d="M126 142h92v62h-92zM256 138h22l12 36h54l12-26h-72" />
+          <circle cx="296" cy="188" r="6" />
+          <circle cx="338" cy="188" r="6" />
+        </g>
+      )
+    case 'paynow-storefronts':
+      return (
+        <g className={styles.ink}>
+          <path d="M64 100v98h118v-98M54 100l14-34h110l14 34zM298 100v98h118v-98M288 66h138v34H288z" />
+          <path d="M84 122h34v32H84zM134 122h30v76h-30zM316 122h82v36h-82zM344 198v-24h26v24" />
+          <path d="M206 92h68v112h-68zM206 110h68m-68 74h68M182 148h24m68 0h24" />
+          <path d="m226 148 10 10 20-22" />
+        </g>
+      )
+    case 'server-operations':
+      return (
+        <g className={styles.ink}>
+          <path d="M144 46h192v44H144zM144 104h192v44H144zM144 162h192v44H144z" />
+          <path d="M204 62h72m-72 12h72m-72 46h72m-72 12h72m-72 46h72m-72 12h72M240 206v18M84 224h312M96 126h48m192 0h48M96 126v-34m288 34v34" />
+          <circle cx="164" cy="68" r="6" />
+          <circle cx="164" cy="126" r="6" />
+          <circle cx="164" cy="184" r="6" />
+          <circle cx="314" cy="68" r="6" />
+          <circle cx="314" cy="126" r="6" />
+          <circle cx="314" cy="184" r="6" />
+          <circle cx="96" cy="84" r="8" />
+          <circle cx="384" cy="168" r="8" />
+        </g>
+      )
     default:
       return (
         <g className={styles.ink}>

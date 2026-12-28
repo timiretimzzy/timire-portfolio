@@ -335,3 +335,104 @@
   display: inline-block;
   padding-block: 0.3rem;
 }
+
+/* Two shifts: professional work beside side projects. */
+.shifts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem var(--gutter);
+}
+
+@media (min-width: 900px) {
+  .shifts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.shift {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  border-top: 2px solid var(--ink);
+  padding-top: 0.9rem;
+}
+
+.shift p {
+  margin: 0;
+  max-width: 36em;
+}
+
+.shiftList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.shiftList li {
+  border-bottom: var(--rule-hair);
+}
+
+.shiftList a {
+  display: block;
+  padding: 0.45rem 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.shiftList a:hover {
+  background: var(--chartreuse);
+}
+
+/* Skills register: ruled entries, like the parts list. */
+.register {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  border-top: 2px solid var(--ink);
+}
+
+@media (min-width: 900px) {
+  .register {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+}
+
+.registerRow {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  padding: 1rem 0 1.1rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.registerRow dt {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.registerRow dd {
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.skillList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.skillList li {
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  padding: 0.12rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+}

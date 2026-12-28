@@ -13,9 +13,24 @@ import './styles/layout.css'
 import './styles/textures.css'
 import './styles/motion.css'
 import { App } from './app/App'
+import { loadPublishedContent } from './data/runtimeContent'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+async function start() {
+  const isAdminLocation = window.location.hostname === 'admin.timire.co.zw' ||
+    window.location.pathname === '/admin' || window.location.pathname.startsWith('/admin/')
+  if (import.meta.env.PROD && !isAdminLocation) {
+    try {
+      await loadPublishedContent()
+    } catch (error) {
+      console.error('Could not load the latest published portfolio content; showing the bundled edition.', error)
+    }
+  }
+
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+}
+
+void start()

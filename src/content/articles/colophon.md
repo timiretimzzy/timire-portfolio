@@ -25,7 +25,7 @@ The machine on the front sheet is drawn in SVG, not rendered in 3D. It has six s
 
 ## Pictures
 
-The cartridge and plate illustrations are rendered for this study as dithered images, in the manner of early computer graphics. They are labelled as illustrations and do not stand in for screenshots of the products.
+Most plates are screenshots, taken from the live products or from test copies running on demonstration data, with client names removed. Select one to see it at full size. The dithered illustrations are rendered for this study as dithered images, in the manner of early computer graphics. They are labelled as illustrations and do not stand in for screenshots of the products.
 
 ## Type and construction
 

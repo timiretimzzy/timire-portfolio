@@ -12,6 +12,15 @@ interface Props {
   mark?: string
 }
 
+/** Puts sub-assemblies directly under their parent, whatever order they were added in. */
+function grouped(projects: Project[]) {
+  const listed = new Set(projects.map((p) => p.slug))
+  const isChild = (p: Project) => p.parent !== undefined && listed.has(p.parent)
+  return projects
+    .filter((p) => !isChild(p))
+    .flatMap((p) => [p, ...projects.filter((c) => c.parent === p.slug)])
+}
+
 /**
  * The bill of materials: projects as rows in a parts list, the way a manual
  * lists components. Becomes stacked entries on narrow screens.
@@ -39,7 +48,7 @@ export function PartsList({ projects, caption, mark }: Props) {
           </tr>
         </thead>
         <tbody>
-          {projects.map((p) => (
+          {grouped(projects).map((p) => (
             <tr key={p.slug} className={p.parent ? styles.child : undefined}>
               <td className={styles.colItem} data-label="Item">
                 {String(p.item).padStart(2, '0')}
